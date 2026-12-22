@@ -4,24 +4,30 @@ title: Providing confidentiality with encryption
 tags: [cryptography]
 ---
 
-Encryption provides confidentiality in protected data exchanged between Alice and Bob.
-The intended outcome of encryption is that no intermediate entity should be able to understand
+Let's imagine again an exchange between Alice and Bob over the internet. 
+Encryption provides **confidentiality** in protected data exchanged between Alice and Bob.
+Encryption's responsibility is ensuring that no intermediate entity can ascertain
 protected contents in the messages exchanged between Bob and Alice.
 
-There are broadly two categories of encryption:
-1. **Symmetric encryption**;
+We'll distinguish between two categories of encryption:
+1. **Symmetric encryption**, and
 2. **Asymmetric encryption**.
 
 When encrypting or decrypting data, a common concept is that of a *key*: a random-looking value
-used to encrypt and/or decrypt message contents.
+used to encrypt and/or decrypt message contents. This is a relevant idea in both symmetric
+and asymmetric encryption, although there is a difference in their usage in each case.
 
 # Symmetric encryption
-With symmetric encryption, a client uses a single secret key for both encryption and decryption. Given the secret key,
-Bob or Alice can encrypt plaintext (unencrypted, plain data) or decrypt ciphertext (already encrypted data),
-provided the key used for encryption and decryption is identical.
+With symmetric encryption, you use a single secret key which covers encryption and decryption. 
+Given the secret key, a party can encrypt plaintext (unencrypted, plain data) 
+or decrypt ciphertext (already encrypted data), provided the key used for encryption and decryption is identical. 
+If you use the same key and algorithm as for encryption on a ciphertext, the result is 
+the corresponding plaintext.
+
+![Symmetric encryption simplified]({{ "/assets/image/symmetric-encryption-simple.png" | relative_url }})
 
 ## Symmetric encryption algorithm categories
-There are two categories of algorithm for symmetric encryption which are relevant to us:
+I'll describe two categories of symmetric encryption algorithm relevant to us:
 1. **Block ciphers**;
 2. **Stream ciphers**.
 
@@ -29,19 +35,21 @@ There are two categories of algorithm for symmetric encryption which are relevan
 A *block cipher* takes a fixed-size block and a secret key, and outputs a fixed-sized
 output deterministically.
 
-Using a block cipher on a plaintext block of size *n* bits, the output of the block cipher function
-is the corresponding ciphertext of size *n* bits. When using a block cipher on ciphertext with the
-same key, the output of the function is the corresponding plaintext of size *n* bits. 
+Using a block cipher on a **plaintext** block of size *n* bits, the output of the block cipher function
+is its corresponding **ciphertext** of size *n* bits.
+
 The most common block cipher in use today is the *Advanced Encryption Standard* (AES).
 
 A block cipher is a form of **permutation**; for a given key and plaintext, a block cipher can produce
 exactly one ciphertext: another arrangement of *n* bits.
 The function must also be invertible; given a ciphertext and the same key used for its encryption, 
 the block cipher can produce exactly the corresponding plaintext.
+Note that if you take out the restriction on input and output sizes, this describes generically
+the mechanism of symmetric encryption algorithms as a whole.
 
 Because block ciphers take fixed-size blocks as input, it's necessary to repeatedly apply the block cipher
 function on subsequent plaintext segments for inputs which exceed the block size. 
-If Bob wants to encrypt a 512-bit plaintext, he must start by encrypting the first segment equal to the
+For instance, if Bob wants to encrypt a 512-bit plaintext, he must start by encrypting the first segment equal to the
 block size (bits `0..n-1`, where `n` is the block size). For subsequent blocks, he must repeat this process until
 he has a 512-bit ciphertext.
 
