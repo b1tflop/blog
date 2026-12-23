@@ -4,10 +4,10 @@ title: Providing confidentiality with encryption
 tags: [cryptography]
 ---
 
-Let's imagine again an exchange between Alice and Bob over the internet. 
-Encryption provides **confidentiality** in protected data exchanged between Alice and Bob.
-Encryption's responsibility is ensuring that no intermediate entity can ascertain
-protected contents in the messages exchanged between Bob and Alice.
+Imagine again an exchange between Alice and Bob over the internet. 
+Encryption provides **confidentiality**. When Alice and Bob wish to exchange data,
+encryption's responsibility is ensuring that no intermediate entity can understand
+protected contents in the messages exchanged between Alice and Bob.
 
 We'll distinguish between two categories of encryption:
 1. **Symmetric encryption**, and
@@ -18,10 +18,10 @@ used to encrypt and/or decrypt message contents. This is a relevant idea in both
 and asymmetric encryption, although there is a difference in their usage in each case.
 
 # Symmetric encryption
-With symmetric encryption, you use a single secret key which covers encryption and decryption. 
+With symmetric encryption, a single secret key is used. This key covers encryption and decryption. 
 Given the secret key, a party can encrypt plaintext (unencrypted, plain data) 
 or decrypt ciphertext (already encrypted data), provided the key used for encryption and decryption is identical. 
-If you use the same key and algorithm as for encryption on a ciphertext, the result is 
+If the same key and algorithm used for encryption are used on a ciphertext, the result is 
 the corresponding plaintext.
 
 ![Symmetric encryption simplified]({{ "/assets/image/symmetric-encryption-simple.png" | relative_url }})
@@ -33,22 +33,22 @@ I'll describe two categories of symmetric encryption algorithm relevant to us:
 
 ### Block ciphers
 A *block cipher* takes a fixed-size block and a secret key, and outputs a fixed-sized
-output deterministically.
+output deterministically. The most common block cipher in use today is the *Advanced Encryption Standard* (AES).
 
 Using a block cipher on a **plaintext** block of size *n* bits, the output of the block cipher function
-is its corresponding **ciphertext** of size *n* bits.
-
-The most common block cipher in use today is the *Advanced Encryption Standard* (AES).
+is its corresponding **ciphertext** of size *n* bits. 
 
 A block cipher is a form of **permutation**; for a given key and plaintext, a block cipher can produce
 exactly one ciphertext: another arrangement of *n* bits.
-The function must also be invertible; given a ciphertext and the same key used for its encryption, 
+The function must also be reversible; given a ciphertext and the same key used for its encryption, 
 the block cipher can produce exactly the corresponding plaintext.
-Note that if you take out the restriction on input and output sizes, this describes generically
-the mechanism of symmetric encryption algorithms as a whole.
 
-Because block ciphers take fixed-size blocks as input, it's necessary to repeatedly apply the block cipher
-function on subsequent plaintext segments for inputs which exceed the block size. 
+Note that if you take out the restriction on input and output sizes, this describes generically
+the mechanism of symmetric encryption algorithms as a whole. The same secret key is used for both
+encryption and decryption.
+
+Because block ciphers take a fixed-size block as input, it's necessary to repeatedly apply the block cipher
+function on subsequent plaintext segments which exceed the block size. 
 For instance, if Bob wants to encrypt a 512-bit plaintext, he must start by encrypting the first segment equal to the
 block size (bits `0..n-1`, where `n` is the block size). For subsequent blocks, he must repeat this process until
 he has a 512-bit ciphertext.
@@ -61,12 +61,11 @@ the plaintext or ciphertext input, the output should look independent to what wa
 
 #### Block cipher modes
 The deterministic nature of block ciphers can present an issue, however, as repeatedly applying a block cipher
-to plaintext blocks can reveal patterns in the plaintext. A client treats each *n*-bit block of input as entirely 
-independent. 
-
-For example, if bits `[0, n-1]` are identical to bits `[n, 2n-1]`, applying a block cipher
-independently on two identical plaintext blocks yields identical ciphertext blocks.
-An unintended observer therefore observes that these blocks must have been identical in the plaintext, even if
+to plaintext blocks can reveal patterns in the plaintext. This is because each *n*-bit block of input is treated
+as entirely independent of the blocks which care before and those that follow. For example, if bits `[0, n-1]`
+are identical to bits `[n, 2n-1]`, applying a block cipher independently on two identical plaintext blocks
+yields identical ciphertext blocks.
+An unwanted third-party can therefore observe that these blocks must have been identical in the plaintext, even if
 the exact meaning of these ciphertext blocks is still obfuscated. Information surrounding what the data
 might represent therefore leaks, which is not desirable.
 
@@ -114,4 +113,19 @@ In this case, he must set all padding bytes all bytes to this value, 8-bit integ
 `0b0100`, `0b0100`, `0b0100`, `0b0100` (where `0b0100` is the binary integer representation of 4, each with leading zeroes to match eight bits per byte).
 
 ### Stream ciphers
+Stream ciphers fundamentally differ from block ciphers, despite each being examples of symmetric encryption.
+By contrast with block ciphers, a stream cipher is not restricted by a set input and output size in the same way.
 
+A stream cipher uses a key to generate a so-called *keystream*. A keystream is a random-looking sequence of bits
+generated deterministically given the key, and you can continue to generate more bits of the keystream indefinitely.
+The most common example of a stream cipher is *ChaCha20*, or its more modern variant, *XChaCha20*.
+
+Recall that the logical *exclusive-or* (XOR) operation is used for AES (a block cipher). A useful property of the
+XOR operation is that it is reversible: if you calculate A XOR B = C, then C XOR B = A.
+
+A stream cipher follows:
+1. Given message of length *n*, select secret key *k*.
+2. Using *k*, generate keystream of length *n* to match the message length.
+3. Calculate ciphertext *c* by XORing the keystream bits with the message bits.
+
+The result is a ciphertext, of length *n* to match the plaintext length.
