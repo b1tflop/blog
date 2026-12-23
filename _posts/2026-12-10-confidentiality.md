@@ -139,3 +139,71 @@ $$
 c \oplus s_{k} = p
 $$
 
+# Asymmetric encryption
+Asymmetric encryption differs from symmetric encryption in that rather than having a single secret key, which
+both Alice and Bob in our example must possess, several keys are used.
+
+In our example with Alice and Bob, each party has a *key pair*: both Alice and Bob each have their own
+*private* key and *public* key. Thus, in this exchange, there are four independent keys in total.
+In contrast, using symmetric encryption, there was only one key involved in the exchange.
+
+The private key must be kept secret. That means that it should never be sent over the wire: only Alice
+ever knows her private key, and only Bob knows his private key. As the name implies, the public key
+contrasts this; Alice can generally make her public key known to Bob and vice versa.
+
+If Alice encrypts a message using Bob's public key, it ensures that only Bob can decrypt it.
+This is because with asymmetric encryption, private and public keys are related. Given Bob's
+public key, an unintended observer cannot find the value for Bob's private key. However,
+given a message encrypted using Bob's public key, it can only be decrypted using the
+corresponding private key.
+
+A similar idea applies if a message is instead encrypted using a private key: only the
+correct corresponding public key can be used to decrypt it. It's useful to think of this more generally as
+"a private key undoes an operation performed using the corresponding public key, and vice versa".
+
+Asymmetric cryptography is primarily used for two purposes which concern us:
+1. Key transport;
+2. Digital signatures
+
+## Key transport
+Asymmetric encryption is significantly slower than symmetric encryption. Hence, it has often been used
+for the purpose of securely communicating a symmetric key with the desired recipient.
+
+Imagine that Alice generates a symmetric private key $$k$$. She would like to communicate securely with
+Bob, but sending $$k$$ in cleartext to Bob over the wire could risk compromising the secret key. What if
+an unintended recipient in the path from Alice to Bob intercepted the message and compromised the secret key?
+They could use this key to decrypt communications between Alice and Bob, defeating the purpose of encryption
+entirely.
+
+Instead, Alice can bootstrap the process using asymmetric encryption. Both her and Bob generate public-private
+keypairs: 
+- Alice generates $$p_a$$ and $$P_a$$ (her private and public keys, respectively);
+- Bob generates $$p_b$$ and $$P_b$$ (his private and public keys, respectively).
+
+Each party makes known to one another their public keys: Bob is made aware of $$P_a$$, and Alice is
+made aware of $$P_b$$.
+
+Alice starts the process in this case. She takes the symmetric secret key she generated, $$k$$, and encrypts it
+using Bob's public key, $$P_b$$. She then sends this encrypted data to Bob. If an unintended party intercepts
+this message, they cannot decrypt it to discover the value of $$k$$. Only on Bob's machine, where he stores
+the private key $$p_b$$, can he decrypt the message contents. Bob decrypts the message using $$p_b$$ to uncover
+the secret key $$k$$. From here onwards, Alice and Bob can communicate with each other using symmetric encryption
+with the shared secret key $$k$$.
+
+## Digital signatures
+For key transport, a public key is used on the plain data (Alice's role, using Bob's public key). This ensures
+that only the holder of the corresponding private key (Bob) can decrypt the message data.
+
+Digital signatures involve instead using a private key to "encrypt" some data. Imagine for a moment that
+Alice knows for sure what Bob's public key is, $$P_b$$. However, she would like to verify that the party she is
+currently communicating with is in fact Bob.
+
+For this purpose, Alice might ask Bob to **digitally sign** a message of her choosing. Alice generates some data,
+which we'll denote $$d$$, and asks the party she is communicating with to encrypt it using their private key.
+When she receives a response, $$d_{\text{signed}}$$, she can use the public key $$P_b$$ (which she knows to belong to Bob)
+to undo this operation.
+
+If the resulting data matches $$d$$, she can be sure that she is communicating with the holder of the private key
+corresponding to $$P_b$$.
+This is because the public key undoes any operation performed using the *corresponding* private key. If any other
+private key were used, the data would not match the data $$d$$ prior to its encryption under $$P_b$$.
