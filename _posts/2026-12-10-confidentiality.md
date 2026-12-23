@@ -244,7 +244,7 @@ $$P_a$$, and Alice is made aware of $$P_b$$.
 
 Alice starts the process in this case. She takes the symmetric secret key she
 generated, $$k$$, and encrypts it using Bob's public key, $$P_b$$. She then
-sends this encrypted data to Bob. If an unintended party intercepts this
+sends this encrypted data to Bob. If an unintended third-party intercepts this
 message, they cannot decrypt it to discover the value of $$k$$.
 
 Only on Bob's machine, where he stores the private key $$p_b$$, can he decrypt
