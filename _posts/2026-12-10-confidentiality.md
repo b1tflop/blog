@@ -2,6 +2,7 @@
 layout: post
 title: Providing confidentiality with encryption
 tags: [cryptography]
+math: true
 ---
 
 Imagine again an exchange between Alice and Bob over the internet. 
@@ -18,7 +19,7 @@ used to encrypt and/or decrypt message contents. This is a relevant idea in both
 and asymmetric encryption, although there is a difference in their usage in each case.
 
 # Symmetric encryption
-With symmetric encryption, a single secret key is used. This key covers encryption and decryption. 
+For symmetric encryption, a single secret key is used. This key covers encryption and decryption. 
 Given the secret key, a party can encrypt plaintext (unencrypted, plain data) 
 or decrypt ciphertext (already encrypted data), provided the key used for encryption and decryption is identical. 
 If the same key and algorithm used for encryption are used on a ciphertext, the result is 
@@ -49,31 +50,31 @@ encryption and decryption.
 
 Because block ciphers take a fixed-size block as input, it's necessary to repeatedly apply the block cipher
 function on subsequent plaintext segments which exceed the block size. 
-For instance, if Bob wants to encrypt a 512-bit plaintext, he must start by encrypting the first segment equal to the
+For instance, if Bob wishes to encrypt a 512-bit plaintext, he must start by encrypting the first segment equal to the
 block size (bits `0..n-1`, where `n` is the block size). For subsequent blocks, he must repeat this process until
 he has a 512-bit ciphertext.
 
 A good block cipher is deterministic for a given block but not predictable; a given
 input should always yield the same output from a block cipher function. If a sender flips even a single bit in 
-the plaintext or ciphertext input, the output should look independent to what was output before the flip.
+the plaintext or ciphertext input, the output should look independent to what was output before the bit was flipped.
 
 ![Block ciphers in their basic application]({{ "/assets/image/blockcipher-example.png" | relative_url }})
 
 #### Block cipher modes
 The deterministic nature of block ciphers can present an issue, however, as repeatedly applying a block cipher
-to plaintext blocks can reveal patterns in the plaintext. This is because each *n*-bit block of input is treated
-as entirely independent of the blocks which care before and those that follow. For example, if bits `[0, n-1]`
-are identical to bits `[n, 2n-1]`, applying a block cipher independently on two identical plaintext blocks
+to different plaintext blocks can reveal patterns in the plaintext. This is because each *n*-bit block of input is treated
+as entirely independent of the blocks which came before and those that follow. For example, if bits `[0, n)`
+are identical to bits `[n, 2n)`, applying a block cipher independently on two identical plaintext blocks
 yields identical ciphertext blocks.
 An unwanted third-party can therefore observe that these blocks must have been identical in the plaintext, even if
 the exact meaning of these ciphertext blocks is still obfuscated. Information surrounding what the data
 might represent therefore leaks, which is not desirable.
 
-We therefore consider how we can do better: that's where block cipher **modes** come in. 
-Using a block cipher to encrypt each block independently, as we've done thus far, is the 
-*Electronic Codebook (ECB)* mode. 
+We therefore consider how we can do better: this is where block cipher **modes** come in. 
+Using a block cipher to encrypt each block independently, as we've done thus far, is referred
+to as using the *Electronic Codebook (ECB)* mode. 
 
-Instead, we can use the *Cipher Block Chaining (CBC)* mode. This introduces an
+Instead, we can use the *Cipher Block Chaining (CBC)* mode with our block cipher. This introduces an
 *Initialisation Vector (IV)*, which is a random-looking sequence of bits in length matching the cipher's
 block size. When using AES in CBC mode, for example, the IV is 128 bits. Both parties in the exchange must
 know the IV in order to encrypt or decrypt a message. When Bob would like to encrypt a message, he includes
@@ -86,7 +87,7 @@ the encrypted message content, so that Bob can decrypt that message.
 
 For encryption, the IV is **exclusive OR**'d (*XOR*) with the first input block before
 passing through the AES function. For subsequent blocks, the encrypted output of the previous block
-(which, in case of AES, is likewise 128 bits) is then XOR'd with the input for the current block.
+(which, in case of AES, is likewise 128 bits) is then XOR'd ($$\oplus$$) with the input for the current block.
 For decryption, this process is effectively reversed: the client uses AES first to decrypt the block, 
 and this is then XOR'd with the IV or previous ciphertext block. This means that repeated plaintext
 blocks result in different ciphertext blocks, so patterns in the plaintext cannot leak in the ciphertext.
@@ -98,10 +99,10 @@ and that it is different for each message in an exchange. Never re-use an IV; it
 "number used once" (nonce), which is a common concept in cryptography.
 
 #### Input size and padding
-Another consideration when using a block cipher is that it is likely that a given plaintext message
-has a length which is not evenly divisible by the block size. In this case, the encrypting client must "pad"
-the plaintext (append extra bits) until it is evenly divisible by the block size. The decrypting client can
-then remove this padding after decryption, provided it is clear where padding starts and ends.
+It is likely that a given plaintext message has a length which is not evenly divisible by the block size.
+In this case, the encrypting client must "pad" the plaintext (append extra bits) until it is evenly divisible
+by the block size. The decrypting client can then remove this padding after decryption, provided it is clear
+where padding starts and ends.
 
 The *Public-Key Cryptography Standards* (PKCS) is a set of specifications pertinent to cryptography which
 have been widely adopted. It defines a common padding scheme in [PKCS#7](https://en.wikipedia.org/wiki/PKCS_7):
@@ -114,18 +115,24 @@ In this case, he must set all padding bytes all bytes to this value, 8-bit integ
 
 ### Stream ciphers
 Stream ciphers fundamentally differ from block ciphers, despite each being examples of symmetric encryption.
-By contrast with block ciphers, a stream cipher is not restricted by a set input and output size in the same way.
-
 A stream cipher uses a key to generate a so-called *keystream*. A keystream is a random-looking sequence of bits
 generated deterministically given the key, and you can continue to generate more bits of the keystream indefinitely.
 The most common example of a stream cipher is *ChaCha20*, or its more modern variant, *XChaCha20*.
 
 Recall that the logical *exclusive-or* (XOR) operation is used for AES (a block cipher). A useful property of the
-XOR operation is that it is reversible: if you calculate A XOR B = C, then C XOR B = A.
+XOR operation is that it is reversible: if you calculate some $$a \oplus b = c$$, then $$c \oplus b = a$$.
 
 A stream cipher follows:
-1. Given message of length *n*, select secret key *k*.
-2. Using *k*, generate keystream of length *n* to match the message length.
-3. Calculate ciphertext *c* by XORing the keystream bits with the message bits.
+1. Given message of length $$n$$, select secret key $$k$$.
+2. Using $$k$$, generate keystream $$s_{k}$$ (stream of bits produced using $$k$$) of length $$n$$ to match the message length.
+3. Calculate ciphertext **c** by XORing the keystream bits with the message bits.
 
-The result is a ciphertext, of length *n* to match the plaintext length.
+The result is a ciphertext, of length $$n$$ to match the plaintext length. Note that for a given secret key $$k$$, keystream $$s_{k}$$, plaintext $$p$$ and ciphertext $$c$$:
+$$
+p \oplus s_{k} = c
+$$
+and
+$$
+c \oplus s_{k} = p
+$$
+
