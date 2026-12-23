@@ -29,9 +29,9 @@ description: >- # this means to ignore newlines until "baseurl:"
   as it is for others, publishing the easiest to digest explanations
   that I can formulate, developing my own deeper understanding in the process.
 baseurl: "/blog" # the subpath of your site, e.g. /blog
-url: "https://drd00.github.io" # the base hostname & protocol for your site, e.g. http://example.com
-twitter_username: dohertd3
-github_username:  drd00
+url: "https://b1tflop.github.io" # the base hostname & protocol for your site, e.g. http://example.com
+twitter_username: b1tflop
+github_username: b1tflop
 
 # Build settings
 theme: minima
