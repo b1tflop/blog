@@ -110,7 +110,7 @@ have been widely adopted. It defines a common padding scheme in [PKCS#7](https:/
 2. For each byte appended in padding, its value must be equal to *p*.
 
 For example, imagine that Bob must append four padding bytes to his plaintext so that it is evenly divisible by the block size for encryption.
-In this case, he must set all padding bytes all bytes to this value, 8-bit integer 4. Bob therefore appends the following bytes to his plaintext:
+In this case, he must set all padding bytes to this value, 8-bit integer 4. Bob therefore appends the following bytes to his plaintext:
 `0b0100`, `0b0100`, `0b0100`, `0b0100` (where `0b0100` is the binary integer representation of 4, each with leading zeroes to match eight bits per byte).
 
 ### Stream ciphers
