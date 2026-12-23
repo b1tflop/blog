@@ -125,13 +125,16 @@ XOR operation is that it is reversible: if you calculate some $$a \oplus b = c$$
 A stream cipher follows:
 1. Given message of length $$n$$, select secret key $$k$$.
 2. Using $$k$$, generate keystream $$s_{k}$$ (stream of bits produced using $$k$$) of length $$n$$ to match the message length.
-3. Calculate ciphertext **c** by XORing the keystream bits with the message bits.
+3. Calculate ciphertext $$c$$ by XORing the keystream bits with the message bits.
 
 The result is a ciphertext, of length $$n$$ to match the plaintext length. Note that for a given secret key $$k$$, keystream $$s_{k}$$, plaintext $$p$$ and ciphertext $$c$$:
+
 $$
 p \oplus s_{k} = c
 $$
+
 and
+
 $$
 c \oplus s_{k} = p
 $$
