@@ -13,42 +13,87 @@ layout: default
   {%- assign draft_posts = site.posts | where: "draft", true -%}
   {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
 
-  {%- if published_posts.size > 0 -%}
-    <h2 class="post-list-heading">{{ page.list_title | default: "Posts" }}</h2>
-    <ul class="post-list">
-      {%- for post in published_posts -%}
-      <li>
-        <span class="post-meta">{{ post.date | date: date_format }}</span>
-        <h3>
-          <a class="post-link" href="{{ post.url | relative_url }}">
-            {{ post.title | escape }}
-          </a>
-        </h3>
-        {%- if site.show_excerpts -%}
-          {{ post.excerpt }}
-        {%- endif -%}
-      </li>
+  {%- assign all_tags = "" | split: "" -%}
+  {%- for tag in site.tags -%}
+    {%- assign all_tags = all_tags | push: tag[0] -%}
+  {%- endfor -%}
+  {%- assign all_tags = all_tags | sort_natural -%}
+
+  {%- if all_tags.size > 0 -%}
+    <nav class="tag-filter" aria-label="Filter posts by tag">
+      <span class="tag-filter-label">Filter:</span>
+      <button type="button" class="tag-pill is-active" data-tag="" aria-pressed="true">
+        All <span class="tag-count">{{ site.posts.size }}</span>
+      </button>
+      {%- for tag in all_tags -%}
+        <button type="button" class="tag-pill" data-tag="{{ tag | escape }}" aria-pressed="false">
+          {{ tag | escape }} <span class="tag-count">{{ site.tags[tag].size }}</span>
+        </button>
       {%- endfor -%}
-    </ul>
+    </nav>
+  {%- endif -%}
+
+  {%- if published_posts.size > 0 -%}
+    <section class="post-section" data-section="posts">
+      <h2 class="post-list-heading">{{ page.list_title | default: "Posts" }}</h2>
+      <ul class="post-list">
+        {%- for post in published_posts -%}
+        <li data-tags="{{ post.tags | jsonify | escape }}">
+          <span class="post-meta">{{ post.date | date: date_format }}</span>
+          <h3>
+            <a class="post-link" href="{{ post.url | relative_url }}">
+              {{ post.title | escape }}
+            </a>
+          </h3>
+          {%- if post.tags and post.tags.size > 0 -%}
+            <div class="post-tags" aria-label="Post tags">
+              {%- for tag in post.tags -%}
+                <a class="tag-pill tag-pill--small" href="{{ '/' | relative_url }}?tag={{ tag | url_encode }}" data-tag="{{ tag | escape }}">{{ tag | escape }}</a>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+          {%- if site.show_excerpts -%}
+            {{ post.excerpt }}
+          {%- endif -%}
+        </li>
+        {%- endfor -%}
+      </ul>
+    </section>
   {%- endif -%}
 
   {%- if draft_posts.size > 0 -%}
-    <h2 class="post-list-heading">Drafts</h2>
-    <ul class="post-list">
-      {%- for post in draft_posts -%}
-      <li>
-        <span class="post-meta"><span class="draft-badge">Draft</span></span>
-        <h3>
-          <a class="post-link" href="{{ post.url | relative_url }}">
-            {{ post.title | escape }}
-          </a>
-        </h3>
-        {%- if site.show_excerpts -%}
-          {{ post.excerpt }}
-        {%- endif -%}
-      </li>
-      {%- endfor -%}
-    </ul>
+    <section class="post-section" data-section="drafts">
+      <h2 class="post-list-heading">Drafts</h2>
+      <ul class="post-list">
+        {%- for post in draft_posts -%}
+        <li data-tags="{{ post.tags | jsonify | escape }}">
+          <span class="post-meta"><span class="draft-badge">Draft</span></span>
+          <h3>
+            <a class="post-link" href="{{ post.url | relative_url }}">
+              {{ post.title | escape }}
+            </a>
+          </h3>
+          {%- if post.tags and post.tags.size > 0 -%}
+            <div class="post-tags" aria-label="Post tags">
+              {%- for tag in post.tags -%}
+                <a class="tag-pill tag-pill--small" href="{{ '/' | relative_url }}?tag={{ tag | url_encode }}" data-tag="{{ tag | escape }}">{{ tag | escape }}</a>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+          {%- if site.show_excerpts -%}
+            {{ post.excerpt }}
+          {%- endif -%}
+        </li>
+        {%- endfor -%}
+      </ul>
+    </section>
+  {%- endif -%}
+
+  {%- if all_tags.size > 0 -%}
+    <p class="tag-empty" hidden>
+      No posts tagged &ldquo;<span class="tag-empty-name"></span>&rdquo;.
+      <button type="button" class="tag-pill tag-pill--small" data-clear-tag>Show all</button>
+    </p>
   {%- endif -%}
 
   {%- if published_posts.size > 0 or draft_posts.size > 0 -%}
@@ -56,3 +101,99 @@ layout: default
   {%- endif -%}
 
 </div>
+
+{%- if all_tags.size > 0 -%}
+<script>
+(function () {
+  var filterBar = document.querySelector(".tag-filter");
+  if (!filterBar) return;
+
+  var filterButtons = Array.prototype.slice.call(filterBar.querySelectorAll("[data-tag]"));
+  var postItems = Array.prototype.slice.call(document.querySelectorAll(".post-list li[data-tags]"));
+  var sections = Array.prototype.slice.call(document.querySelectorAll(".post-section"));
+  var emptyState = document.querySelector(".tag-empty");
+  var emptyName = emptyState ? emptyState.querySelector(".tag-empty-name") : null;
+  var clearButton = emptyState ? emptyState.querySelector("[data-clear-tag]") : null;
+
+  function parseTags(el) {
+    try {
+      var parsed = JSON.parse(el.getAttribute("data-tags") || "[]");
+      return Array.isArray(parsed) ? parsed.map(function (t) { return String(t).toLowerCase(); }) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function applyFilter(selectedTag, updateHistory) {
+    var needle = (selectedTag || "").trim().toLowerCase();
+    var canonical = "";
+
+    filterButtons.forEach(function (btn) {
+      var btnTag = (btn.getAttribute("data-tag") || "").toLowerCase();
+      var active = btnTag === needle;
+      if (active) canonical = btn.getAttribute("data-tag") || "";
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    var totalVisible = 0;
+    postItems.forEach(function (item) {
+      var matches = !needle || parseTags(item).indexOf(needle) !== -1;
+      item.hidden = !matches;
+      if (matches) totalVisible += 1;
+    });
+
+    sections.forEach(function (section) {
+      var visibleInSection = section.querySelectorAll(".post-list li:not([hidden])").length;
+      section.hidden = visibleInSection === 0;
+    });
+
+    if (emptyState) {
+      emptyState.hidden = totalVisible > 0 || !needle;
+      if (emptyName) emptyName.textContent = canonical || selectedTag;
+    }
+
+    if (updateHistory && window.history && window.history.pushState) {
+      var url = new URL(window.location.href);
+      if (needle) {
+        url.searchParams.set("tag", canonical || selectedTag);
+      } else {
+        url.searchParams.delete("tag");
+      }
+      if (url.toString() !== window.location.href) {
+        window.history.pushState({ tag: canonical || selectedTag }, "", url.toString());
+      }
+    }
+  }
+
+  filterBar.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-tag]");
+    if (!btn) return;
+    var clicked = btn.getAttribute("data-tag") || "";
+    var isAlreadyActive = clicked && btn.classList.contains("is-active");
+    applyFilter(isAlreadyActive ? "" : clicked, true);
+  });
+
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest(".post-tags a[data-tag]");
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    applyFilter(link.getAttribute("data-tag") || "", true);
+  });
+
+  if (clearButton) {
+    clearButton.addEventListener("click", function () {
+      applyFilter("", true);
+    });
+  }
+
+  function syncFromUrl() {
+    var params = new URLSearchParams(window.location.search);
+    applyFilter(params.get("tag") || "", false);
+  }
+
+  window.addEventListener("popstate", syncFromUrl);
+  syncFromUrl();
+})();
+</script>
+{%- endif -%}
