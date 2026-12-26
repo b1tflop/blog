@@ -3,7 +3,7 @@ layout: post
 title: Introduction to Cryptography
 tags: [cryptography]
 ---
-# Foreword
+## Foreword
 Cryptography is a large area. For many of us practitioners, some details are not so important on the job;
 this prompts a temptation not to concern ourselves with developing an understanding of cryptography at all.
 I believe for a software developer, the sweet spot lies somewhere in the middle: there is real value in
@@ -35,7 +35,7 @@ browser. Practically every modern website (and particularly consumer-facing webs
 set of guarantees which will be discussed in due course. I'll contrast what TLS provides with *end-to-end encryption*,
 which you might well have heard of before as well.
 
-# Securing communications
+## Securing communications
 Imagine you have two parties, Alice and Bob, who would like to communicate with each other securely over the internet.
 I've used the word "securely" now multiple times, but the term alone is vague; what do we mean when we say we would
 like communications to be "secure"? I'll provide an informal definition here to build towards what TLS provides,
