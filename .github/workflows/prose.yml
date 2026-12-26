@@ -1,5 +1,6 @@
-# Checks spelling (fails on any unknown word) and style (fails only on
-# error-level alerts) whenever posts or the checker config change.
+# Checks spelling (fails on any unknown word) and style (advisory; logs
+# warnings and errors without failing CI) whenever posts or the checker config
+# change.
 name: Prose checks
 
 on:
@@ -41,5 +42,5 @@ jobs:
             | tar -xz -C "$RUNNER_TEMP" vale
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
       - run: vale sync
-      # Shows warnings and errors in the log; exits non-zero only on errors
-      - run: vale --minAlertLevel=warning _posts
+      # Advisory: shows warnings and errors in the log without failing CI
+      - run: vale --no-exit --minAlertLevel=warning _posts

@@ -385,7 +385,7 @@ the 20 rounds backwards to recover the key. The resulting 64 bytes become one
 block of keystream; ChaCha20 increments the counter and repeats for the next 64
 bytes.
 
-![ChaCha20 4x4 state grid and keystream generation flow]({{ "/assets/image/chacha20-state.svg" | relative_url }})
+![ChaCha20 4×4 state grid and keystream generation flow]({{ "/assets/image/chacha20-state.svg" | relative_url }})
 
 This design has two convenient side effects. First, no padding is needed, since
 any extra bytes in the final 64-byte keystream block are left unused. Second,
