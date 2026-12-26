@@ -37,6 +37,15 @@ github_username: b1tflop
 theme: minima
 plugins:
   - jekyll-feed
+show_drafts: true
+
+defaults:
+  - scope:
+      path: "_drafts"
+    values:
+      layout: "post"
+      draft: true
+      permalink: /drafts/:slug/
 
 # Exclude from processing.
 # The following items will not be processed, by default.
