@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 320" width="820" height="320" role="img" aria-label="PKCS#7 padding for a 12-byte plaintext and a 16-byte plaintext">
+  <rect width="820" height="320" fill="#ffffff"/>
+  <style>
+    .title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1f2328; }
+    .label { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #444c56; }
+    .note  { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12px; fill: #57606a; }
+    .data  { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; fill: #1b4332; }
+    .pad   { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; fill: #8c4500; }
+  </style>
+
+  <!-- Case 1: 12-byte plaintext -->
+  <text x="24" y="28" class="title">Case 1: 12-byte plaintext (16-byte AES block, p = 4)</text>
+  <text x="24" y="64" class="label">Block 1</text>
+
+  <!-- 12 plaintext cells (x = 90 + i*44, w = 44, h = 38) -->
+  <g stroke="#2f6f2f" stroke-width="1.2" fill="#dff4df">
+    <rect x="90"  y="40" width="44" height="38"/>
+    <rect x="134" y="40" width="44" height="38"/>
+    <rect x="178" y="40" width="44" height="38"/>
+    <rect x="222" y="40" width="44" height="38"/>
+    <rect x="266" y="40" width="44" height="38"/>
+    <rect x="310" y="40" width="44" height="38"/>
+    <rect x="354" y="40" width="44" height="38"/>
+    <rect x="398" y="40" width="44" height="38"/>
+    <rect x="442" y="40" width="44" height="38"/>
+    <rect x="486" y="40" width="44" height="38"/>
+    <rect x="530" y="40" width="44" height="38"/>
+    <rect x="574" y="40" width="44" height="38"/>
+  </g>
+  <g text-anchor="middle" class="data">
+    <text x="112" y="63">B0</text>
+    <text x="156" y="63">B1</text>
+    <text x="200" y="63">B2</text>
+    <text x="244" y="63">B3</text>
+    <text x="288" y="63">B4</text>
+    <text x="332" y="63">B5</text>
+    <text x="376" y="63">B6</text>
+    <text x="420" y="63">B7</text>
+    <text x="464" y="63">B8</text>
+    <text x="508" y="63">B9</text>
+    <text x="552" y="63">B10</text>
+    <text x="596" y="63">B11</text>
+  </g>
+
+  <!-- 4 padding cells (04) -->
+  <g stroke="#a65b14" stroke-width="1.4" fill="#ffe8cc">
+    <rect x="618" y="40" width="44" height="38"/>
+    <rect x="662" y="40" width="44" height="38"/>
+    <rect x="706" y="40" width="44" height="38"/>
+    <rect x="750" y="40" width="44" height="38"/>
+  </g>
+  <g text-anchor="middle" class="pad">
+    <text x="640" y="63">04</text>
+    <text x="684" y="63">04</text>
+    <text x="728" y="63">04</text>
+    <text x="772" y="63">04</text>
+  </g>
+
+  <!-- Case 1 brackets -->
+  <path d="M 92 84 L 92 92 L 616 92 L 616 84" fill="none" stroke="#2f6f2f" stroke-width="1.2"/>
+  <text x="354" y="108" text-anchor="middle" class="note">12 bytes of plaintext</text>
+  <path d="M 620 84 L 620 92 L 792 92 L 792 84" fill="none" stroke="#a65b14" stroke-width="1.2"/>
+  <text x="706" y="108" text-anchor="middle" class="note">4 padding bytes (0x04)</text>
+
+  <!-- Divider -->
+  <line x1="24" y1="126" x2="796" y2="126" stroke="#d0d7de" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- Case 2: 16-byte plaintext (full extra padding block) -->
+  <text x="24" y="152" class="title">Case 2: 16-byte plaintext (already a multiple of block size, so a full extra block is added: p = 16)</text>
+
+  <!-- Block 1: 16 plaintext cells -->
+  <text x="24" y="188" class="label">Block 1</text>
+  <g stroke="#2f6f2f" stroke-width="1.2" fill="#dff4df">
+    <rect x="90"  y="164" width="44" height="38"/>
+    <rect x="134" y="164" width="44" height="38"/>
+    <rect x="178" y="164" width="44" height="38"/>
+    <rect x="222" y="164" width="44" height="38"/>
+    <rect x="266" y="164" width="44" height="38"/>
+    <rect x="310" y="164" width="44" height="38"/>
+    <rect x="354" y="164" width="44" height="38"/>
+    <rect x="398" y="164" width="44" height="38"/>
+    <rect x="442" y="164" width="44" height="38"/>
+    <rect x="486" y="164" width="44" height="38"/>
+    <rect x="530" y="164" width="44" height="38"/>
+    <rect x="574" y="164" width="44" height="38"/>
+    <rect x="618" y="164" width="44" height="38"/>
+    <rect x="662" y="164" width="44" height="38"/>
+    <rect x="706" y="164" width="44" height="38"/>
+    <rect x="750" y="164" width="44" height="38"/>
+  </g>
+  <g text-anchor="middle" class="data">
+    <text x="112" y="187">B0</text>
+    <text x="156" y="187">B1</text>
+    <text x="200" y="187">B2</text>
+    <text x="244" y="187">B3</text>
+    <text x="288" y="187">B4</text>
+    <text x="332" y="187">B5</text>
+    <text x="376" y="187">B6</text>
+    <text x="420" y="187">B7</text>
+    <text x="464" y="187">B8</text>
+    <text x="508" y="187">B9</text>
+    <text x="552" y="187">B10</text>
+    <text x="596" y="187">B11</text>
+    <text x="640" y="187">B12</text>
+    <text x="684" y="187">B13</text>
+    <text x="728" y="187">B14</text>
+    <text x="772" y="187">B15</text>
+  </g>
+
+  <!-- Block 2: 16 padding cells (10) -->
+  <text x="24" y="242" class="label">Block 2</text>
+  <g stroke="#a65b14" stroke-width="1.4" fill="#ffe8cc">
+    <rect x="90"  y="218" width="44" height="38"/>
+    <rect x="134" y="218" width="44" height="38"/>
+    <rect x="178" y="218" width="44" height="38"/>
+    <rect x="222" y="218" width="44" height="38"/>
+    <rect x="266" y="218" width="44" height="38"/>
+    <rect x="310" y="218" width="44" height="38"/>
+    <rect x="354" y="218" width="44" height="38"/>
+    <rect x="398" y="218" width="44" height="38"/>
+    <rect x="442" y="218" width="44" height="38"/>
+    <rect x="486" y="218" width="44" height="38"/>
+    <rect x="530" y="218" width="44" height="38"/>
+    <rect x="574" y="218" width="44" height="38"/>
+    <rect x="618" y="218" width="44" height="38"/>
+    <rect x="662" y="218" width="44" height="38"/>
+    <rect x="706" y="218" width="44" height="38"/>
+    <rect x="750" y="218" width="44" height="38"/>
+  </g>
+  <g text-anchor="middle" class="pad">
+    <text x="112" y="241">10</text>
+    <text x="156" y="241">10</text>
+    <text x="200" y="241">10</text>
+    <text x="244" y="241">10</text>
+    <text x="288" y="241">10</text>
+    <text x="332" y="241">10</text>
+    <text x="376" y="241">10</text>
+    <text x="420" y="241">10</text>
+    <text x="464" y="241">10</text>
+    <text x="508" y="241">10</text>
+    <text x="552" y="241">10</text>
+    <text x="596" y="241">10</text>
+    <text x="640" y="241">10</text>
+    <text x="684" y="241">10</text>
+    <text x="728" y="241">10</text>
+    <text x="772" y="241">10</text>
+  </g>
+
+  <!-- Case 2 bracket -->
+  <path d="M 92 262 L 92 270 L 792 270 L 792 262" fill="none" stroke="#a65b14" stroke-width="1.2"/>
+  <text x="442" y="288" text-anchor="middle" class="note">Full extra block of 16 padding bytes (0x10 = 16 in decimal)</text>
+</svg>

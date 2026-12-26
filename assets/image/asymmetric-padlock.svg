@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 270" width="820" height="270" role="img" aria-label="Padlock analogy for asymmetric encryption: Bob distributes open padlocks, Alice snaps one shut on a box, only Bob's private key opens it">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#444c56"/>
+    </marker>
+  </defs>
+  <rect width="820" height="270" fill="#ffffff"/>
+  <style>
+    .title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #1f2328; }
+    .sub   { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #24292f; }
+    .note  { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 11px; fill: #57606a; }
+  </style>
+
+  <!-- Panel 1: Bob shares open padlock -->
+  <rect x="20" y="20" width="240" height="230" rx="10" fill="#f8f9fb" stroke="#d0d7de" stroke-width="1.4"/>
+  <text x="140" y="46" text-anchor="middle" class="title">1. Bob shares open padlocks</text>
+
+  <!-- Open padlock icon (public key) -->
+  <g transform="translate(64, 72)">
+    <!-- Open shackle -->
+    <path d="M 10 26 L 10 14 A 12 12 0 0 1 34 14 L 34 18" fill="none" stroke="#354399" stroke-width="4" stroke-linecap="round"/>
+    <!-- Lock body -->
+    <rect x="4" y="26" width="36" height="28" rx="5" fill="#e0e4ff" stroke="#354399" stroke-width="2"/>
+    <circle cx="22" cy="38" r="3.5" fill="#354399"/>
+    <rect x="20.5" y="40" width="3" height="7" fill="#354399"/>
+  </g>
+  <text x="86" y="146" text-anchor="middle" class="sub" fill="#1e2761">Public key</text>
+  <text x="86" y="162" text-anchor="middle" class="note">Shared freely</text>
+
+  <!-- Physical key icon (private key) -->
+  <g transform="translate(160, 82)">
+    <circle cx="14" cy="18" r="10" fill="#fde0e0" stroke="#993535" stroke-width="2.5"/>
+    <circle cx="14" cy="18" r="3.5" fill="#f8f9fb"/>
+    <line x1="24" y1="18" x2="50" y2="18" stroke="#993535" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="38" y1="18" x2="38" y2="26" stroke="#993535" stroke-width="3" stroke-linecap="round"/>
+    <line x1="46" y1="18" x2="46" y2="28" stroke="#993535" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="194" y="146" text-anchor="middle" class="sub" fill="#7a1c1c">Private key</text>
+  <text x="194" y="162" text-anchor="middle" class="note">Kept secret by Bob</text>
+
+  <text x="140" y="206" text-anchor="middle" class="note">Bob hands out copies of his</text>
+  <text x="140" y="222" text-anchor="middle" class="note">open padlock, keeping the key.</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="260" y1="135" x2="286" y2="135" stroke="#444c56" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Panel 2: Alice locks message box -->
+  <rect x="290" y="20" width="240" height="230" rx="10" fill="#f8f9fb" stroke="#d0d7de" stroke-width="1.4"/>
+  <text x="410" y="46" text-anchor="middle" class="title">2. Alice snaps padlock shut</text>
+
+  <!-- Locked message box -->
+  <g transform="translate(345, 78)">
+    <rect x="0" y="24" width="130" height="62" rx="6" fill="#ffe8cc" stroke="#a65b14" stroke-width="2"/>
+    <line x1="0" y1="42" x2="130" y2="42" stroke="#a65b14" stroke-width="1.5"/>
+    <text x="65" y="70" text-anchor="middle" class="sub" fill="#7a3e00">Secret message</text>
+    <!-- Closed padlock on lid -->
+    <g transform="translate(49, 2)">
+      <path d="M 7 24 L 7 13 A 9 9 0 0 1 25 13 L 25 24" fill="none" stroke="#354399" stroke-width="3.5"/>
+      <rect x="2" y="22" width="28" height="22" rx="4" fill="#e0e4ff" stroke="#354399" stroke-width="1.8"/>
+      <circle cx="16" cy="31" r="2.8" fill="#354399"/>
+      <rect x="14.8" y="33" width="2.4" height="5.5" fill="#354399"/>
+    </g>
+  </g>
+
+  <text x="410" y="190" text-anchor="middle" class="note">Anyone can lock a message</text>
+  <text x="410" y="206" text-anchor="middle" class="note">with Bob's open padlock.</text>
+  <text x="410" y="222" text-anchor="middle" class="note">Even Alice cannot reopen it.</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="530" y1="135" x2="556" y2="135" stroke="#444c56" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Panel 3: Only Bob unlocks it -->
+  <rect x="560" y="20" width="240" height="230" rx="10" fill="#f8f9fb" stroke="#d0d7de" stroke-width="1.4"/>
+  <text x="680" y="46" text-anchor="middle" class="title">3. Only Bob unlocks it</text>
+
+  <!-- Unlocked box + message -->
+  <g transform="translate(592, 82)">
+    <rect x="0" y="20" width="110" height="56" rx="6" fill="#dff4df" stroke="#2f6f2f" stroke-width="2"/>
+    <text x="55" y="53" text-anchor="middle" class="sub" fill="#1b4332">Plaintext</text>
+  </g>
+  <!-- Bob's private key unlocking -->
+  <g transform="translate(712, 102)">
+    <circle cx="14" cy="18" r="10" fill="#fde0e0" stroke="#993535" stroke-width="2.5"/>
+    <circle cx="14" cy="18" r="3.5" fill="#f8f9fb"/>
+    <line x1="24" y1="18" x2="50" y2="18" stroke="#993535" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="38" y1="18" x2="38" y2="26" stroke="#993535" stroke-width="3" stroke-linecap="round"/>
+    <line x1="46" y1="18" x2="46" y2="28" stroke="#993535" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <text x="680" y="190" text-anchor="middle" class="note">Eve sees only the locked box.</text>
+  <text x="680" y="206" text-anchor="middle" class="note">Bob uses his private key to</text>
+  <text x="680" y="222" text-anchor="middle" class="note">open the padlock and read it.</text>
+</svg>

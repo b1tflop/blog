@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 480" width="820" height="480" role="img" aria-label="Diffie-Hellman key exchange paint-mixing analogy">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#444c56"/>
+    </marker>
+  </defs>
+  <rect width="820" height="480" fill="#ffffff"/>
+  <style>
+    .hdr   { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1f2328; }
+    .step  { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #24292f; }
+    .note  { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 11px; fill: #57606a; }
+    .swatch{ font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 700; }
+  </style>
+
+  <!-- Public centre band -->
+  <rect x="295" y="16" width="230" height="448" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.2" stroke-dasharray="5 3"/>
+
+  <!-- Column headers -->
+  <text x="150" y="38" text-anchor="middle" class="hdr">Alice (private)</text>
+  <text x="410" y="38" text-anchor="middle" class="hdr">Public (Eve sees)</text>
+  <text x="670" y="38" text-anchor="middle" class="hdr">Bob (private)</text>
+
+  <!-- Row 1: Public common colour (Yellow) -->
+  <circle cx="410" cy="82" r="24" fill="#f7d154" stroke="#b08900" stroke-width="2"/>
+  <text x="410" y="86" text-anchor="middle" class="swatch" fill="#4a3800">Yellow</text>
+  <text x="410" y="120" text-anchor="middle" class="note">1. Shared public base colour</text>
+  <line x1="382" y1="82" x2="190" y2="82" stroke="#444c56" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="438" y1="82" x2="630" y2="82" stroke="#444c56" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <circle cx="160" cy="82" r="20" fill="#f7d154" stroke="#b08900" stroke-width="1.8"/>
+  <circle cx="660" cy="82" r="20" fill="#f7d154" stroke="#b08900" stroke-width="1.8"/>
+
+  <!-- Row 2: Secret colours -->
+  <text x="410" y="164" text-anchor="middle" class="note">2. Each picks a secret colour</text>
+  <text x="410" y="179" text-anchor="middle" class="note">(never sent over the wire)</text>
+
+  <circle cx="105" cy="166" r="20" fill="#e5534b" stroke="#99231d" stroke-width="1.8"/>
+  <text x="105" y="170" text-anchor="middle" class="swatch" fill="#ffffff">Red</text>
+  <text x="160" y="170" text-anchor="middle" class="step">+ Yellow</text>
+
+  <circle cx="715" cy="166" r="20" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="715" y="170" text-anchor="middle" class="swatch" fill="#ffffff">Blue</text>
+  <text x="660" y="170" text-anchor="middle" class="step">Yellow +</text>
+
+  <!-- Vertical arrows to mixtures -->
+  <line x1="150" y1="190" x2="150" y2="220" stroke="#444c56" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="670" y1="190" x2="670" y2="220" stroke="#444c56" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Row 3: Mixtures -->
+  <circle cx="150" cy="248" r="24" fill="#f08c2e" stroke="#a65208" stroke-width="2"/>
+  <text x="150" y="252" text-anchor="middle" class="swatch" fill="#ffffff">Orange</text>
+
+  <circle cx="670" cy="248" r="24" fill="#2da44e" stroke="#1b6e32" stroke-width="2"/>
+  <text x="670" y="252" text-anchor="middle" class="swatch" fill="#ffffff">Green</text>
+
+  <text x="410" y="244" text-anchor="middle" class="note">3. Mix base + secret colour</text>
+  <text x="410" y="260" text-anchor="middle" class="note">(easy to mix, hard to unmix)</text>
+
+  <!-- Row 4: Public exchange (crossing arrows) -->
+  <path d="M 176 260 C 290 296, 530 296, 642 332" fill="none" stroke="#a65208" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 644 260 C 530 296, 290 296, 178 332" fill="none" stroke="#1b6e32" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="315" y="280" width="190" height="36" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+  <text x="410" y="295" text-anchor="middle" class="step">4. Exchange mixtures</text>
+  <text x="410" y="310" text-anchor="middle" class="note">Eve sees Orange and Green</text>
+
+  <!-- Received mixtures + add own secret -->
+  <circle cx="150" cy="342" r="20" fill="#2da44e" stroke="#1b6e32" stroke-width="1.8"/>
+  <text x="150" y="346" text-anchor="middle" class="swatch" fill="#ffffff">Green</text>
+  <text x="95"  y="346" text-anchor="middle" class="step">+ Red</text>
+  <circle cx="52" cy="342" r="14" fill="#e5534b" stroke="#99231d" stroke-width="1.5"/>
+
+  <circle cx="670" cy="342" r="20" fill="#f08c2e" stroke="#a65208" stroke-width="1.8"/>
+  <text x="670" y="346" text-anchor="middle" class="swatch" fill="#ffffff">Orange</text>
+  <text x="725" y="346" text-anchor="middle" class="step">+ Blue</text>
+  <circle cx="768" cy="342" r="14" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.5"/>
+
+  <line x1="150" y1="364" x2="150" y2="394" stroke="#444c56" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="670" y1="364" x2="670" y2="394" stroke="#444c56" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Row 5: Identical shared secret -->
+  <circle cx="150" cy="424" r="26" fill="#7c5638" stroke="#4d331f" stroke-width="2.2"/>
+  <text x="150" y="428" text-anchor="middle" class="swatch" fill="#ffffff">Brown</text>
+
+  <circle cx="670" cy="424" r="26" fill="#7c5638" stroke="#4d331f" stroke-width="2.2"/>
+  <text x="670" y="428" text-anchor="middle" class="swatch" fill="#ffffff">Brown</text>
+
+  <rect x="308" y="396" width="204" height="54" rx="8" fill="#dff4df" stroke="#2f6f2f" stroke-width="1.5"/>
+  <text x="410" y="416" text-anchor="middle" class="step" fill="#1b4332">5. Identical shared secret</text>
+  <text x="410" y="432" text-anchor="middle" class="note">Yellow + Red + Blue = Brown</text>
+  <text x="410" y="445" text-anchor="middle" class="note">(Eve cannot derive it)</text>
+</svg>

@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="Two-time pad: XORing two images encrypted with the same keystream reveals both plaintexts overlaid">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#444c56"/>
+    </marker>
+
+    <!-- Plaintext image m1: bold geometric smiley face in 120x100 space -->
+    <g id="img-m1">
+      <circle cx="60" cy="50" r="38" fill="none" stroke-width="8"/>
+      <circle cx="46" cy="40" r="6"/>
+      <circle cx="74" cy="40" r="6"/>
+      <path d="M 41 59 Q 60 76 79 59" fill="none" stroke-width="7" stroke-linecap="round"/>
+    </g>
+
+    <!-- Plaintext image m2: bold "HI!" letters in 120x100 space -->
+    <g id="img-m2">
+      <!-- H -->
+      <rect x="14" y="22" width="11" height="56"/>
+      <rect x="43" y="22" width="11" height="56"/>
+      <rect x="14" y="44" width="40" height="11"/>
+      <!-- I -->
+      <rect x="64" y="22" width="24" height="10"/>
+      <rect x="71" y="22" width="10" height="56"/>
+      <rect x="64" y="68" width="24" height="10"/>
+      <!-- ! -->
+      <rect x="97" y="22" width="10" height="38"/>
+      <rect x="97" y="67" width="10" height="11"/>
+    </g>
+
+    <!-- Exact XOR masks for m1 XOR m2 -->
+    <mask id="mask-not-m1">
+      <rect x="0" y="0" width="120" height="100" fill="#ffffff"/>
+      <use href="#img-m1" fill="#000000" stroke="#000000"/>
+    </mask>
+    <mask id="mask-not-m2">
+      <rect x="0" y="0" width="120" height="100" fill="#ffffff"/>
+      <use href="#img-m2" fill="#000000"/>
+    </mask>
+
+    <!-- Deterministic pseudo-random noise patterns for c1 and c2 -->
+    <pattern id="noise-c1" width="32" height="32" patternUnits="userSpaceOnUse">
+      <rect width="32" height="32" fill="#ffffff"/>
+      <g fill="#1f2328">
+        <rect x="0"  y="0"  width="4" height="4"/><rect x="8"  y="0"  width="4" height="4"/><rect x="12" y="0"  width="4" height="4"/><rect x="24" y="0"  width="4" height="4"/>
+        <rect x="4"  y="4"  width="4" height="4"/><rect x="12" y="4"  width="4" height="4"/><rect x="20" y="4"  width="4" height="4"/><rect x="28" y="4"  width="4" height="4"/>
+        <rect x="0"  y="8"  width="4" height="4"/><rect x="4"  y="8"  width="4" height="4"/><rect x="16" y="8"  width="4" height="4"/><rect x="24" y="8"  width="4" height="4"/>
+        <rect x="8"  y="12" width="4" height="4"/><rect x="16" y="12" width="4" height="4"/><rect x="20" y="12" width="4" height="4"/><rect x="28" y="12" width="4" height="4"/>
+        <rect x="0"  y="16" width="4" height="4"/><rect x="12" y="16" width="4" height="4"/><rect x="24" y="16" width="4" height="4"/><rect x="28" y="16" width="4" height="4"/>
+        <rect x="4"  y="20" width="4" height="4"/><rect x="8"  y="20" width="4" height="4"/><rect x="20" y="20" width="4" height="4"/>
+        <rect x="0"  y="24" width="4" height="4"/><rect x="16" y="24" width="4" height="4"/><rect x="24" y="24" width="4" height="4"/>
+        <rect x="4"  y="28" width="4" height="4"/><rect x="12" y="28" width="4" height="4"/><rect x="16" y="28" width="4" height="4"/><rect x="28" y="28" width="4" height="4"/>
+      </g>
+    </pattern>
+    <pattern id="noise-c2" width="32" height="32" patternUnits="userSpaceOnUse">
+      <rect width="32" height="32" fill="#ffffff"/>
+      <g fill="#1f2328">
+        <rect x="4"  y="0"  width="4" height="4"/><rect x="16" y="0"  width="4" height="4"/><rect x="20" y="0"  width="4" height="4"/><rect x="28" y="0"  width="4" height="4"/>
+        <rect x="0"  y="4"  width="4" height="4"/><rect x="8"  y="4"  width="4" height="4"/><rect x="24" y="4"  width="4" height="4"/>
+        <rect x="4"  y="8"  width="4" height="4"/><rect x="12" y="8"  width="4" height="4"/><rect x="20" y="8"  width="4" height="4"/><rect x="28" y="8"  width="4" height="4"/>
+        <rect x="0"  y="12" width="4" height="4"/><rect x="12" y="12" width="4" height="4"/><rect x="24" y="12" width="4" height="4"/>
+        <rect x="4"  y="16" width="4" height="4"/><rect x="8"  y="16" width="4" height="4"/><rect x="16" y="16" width="4" height="4"/><rect x="20" y="16" width="4" height="4"/>
+        <rect x="0"  y="20" width="4" height="4"/><rect x="16" y="20" width="4" height="4"/><rect x="24" y="20" width="4" height="4"/><rect x="28" y="20" width="4" height="4"/>
+        <rect x="8"  y="24" width="4" height="4"/><rect x="12" y="24" width="4" height="4"/><rect x="20" y="24" width="4" height="4"/><rect x="28" y="24" width="4" height="4"/>
+        <rect x="0"  y="28" width="4" height="4"/><rect x="8"  y="28" width="4" height="4"/><rect x="20" y="28" width="4" height="4"/><rect x="24" y="28" width="4" height="4"/>
+      </g>
+    </pattern>
+  </defs>
+
+  <rect width="820" height="350" fill="#ffffff"/>
+  <style>
+    .title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1f2328; }
+    .sub   { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #24292f; }
+    .note  { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 11.5px; fill: #57606a; }
+    .math  { font-family: ui-serif, Georgia, 'Times New Roman', serif; font-style: italic; font-size: 13px; fill: #1f2328; }
+  </style>
+
+  <text x="24" y="26" class="title">Reusing a keystream (two-time pad): XORing ciphertexts strips away the keystream</text>
+
+  <!-- Plaintext m1 -->
+  <text x="90" y="50" text-anchor="middle" class="sub">Plaintext m₁</text>
+  <g transform="translate(30, 58)">
+    <rect width="120" height="100" fill="#ffffff" stroke="#2f6f2f" stroke-width="1.6" rx="4"/>
+    <use href="#img-m1" fill="#1f2328" stroke="#1f2328"/>
+  </g>
+
+  <!-- Plaintext m2 -->
+  <text x="90" y="206" text-anchor="middle" class="sub">Plaintext m₂</text>
+  <g transform="translate(30, 214)">
+    <rect width="120" height="100" fill="#ffffff" stroke="#2f6f2f" stroke-width="1.6" rx="4"/>
+    <use href="#img-m2" fill="#1f2328"/>
+  </g>
+
+  <!-- XOR nodes for encryption -->
+  <line x1="150" y1="108" x2="205" y2="108" stroke="#444c56" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <circle cx="222" cy="108" r="13" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <line x1="209" y1="108" x2="235" y2="108" stroke="#1f2328" stroke-width="1.4"/>
+  <line x1="222" y1="95"  x2="222" y2="121" stroke="#1f2328" stroke-width="1.4"/>
+
+  <line x1="150" y1="264" x2="205" y2="264" stroke="#444c56" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <circle cx="222" cy="264" r="13" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <line x1="209" y1="264" x2="235" y2="264" stroke="#1f2328" stroke-width="1.4"/>
+  <line x1="222" y1="251" x2="222" y2="277" stroke="#1f2328" stroke-width="1.4"/>
+
+  <!-- Shared keystream box -->
+  <rect x="164" y="166" width="116" height="40" rx="6" fill="#fde0e0" stroke="#993535" stroke-width="1.5"/>
+  <text x="222" y="183" text-anchor="middle" class="sub" fill="#7a1c1c">Same</text>
+  <text x="222" y="198" text-anchor="middle" class="sub" fill="#7a1c1c">keystream s</text>
+  <line x1="222" y1="166" x2="222" y2="124" stroke="#993535" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="222" y1="206" x2="222" y2="248" stroke="#993535" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Ciphertext c1 -->
+  <line x1="235" y1="108" x2="288" y2="108" stroke="#444c56" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="352" y="50" text-anchor="middle" class="sub">Ciphertext c₁ = m₁ ⊕ s</text>
+  <g transform="translate(292, 58)">
+    <rect width="120" height="100" fill="url(#noise-c1)" stroke="#a65b14" stroke-width="1.6" rx="4"/>
+  </g>
+  <text x="352" y="172" text-anchor="middle" class="note">Looks random alone</text>
+
+  <!-- Ciphertext c2 -->
+  <line x1="235" y1="264" x2="288" y2="264" stroke="#444c56" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="352" y="206" text-anchor="middle" class="sub">Ciphertext c₂ = m₂ ⊕ s</text>
+  <g transform="translate(292, 214)">
+    <rect width="120" height="100" fill="url(#noise-c2)" stroke="#a65b14" stroke-width="1.6" rx="4"/>
+  </g>
+  <text x="352" y="330" text-anchor="middle" class="note">Looks random alone</text>
+
+  <!-- Combining c1 XOR c2 -->
+  <path d="M 412 108 L 478 108 L 478 170" fill="none" stroke="#444c56" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 412 264 L 478 264 L 478 202" fill="none" stroke="#444c56" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <circle cx="478" cy="186" r="14" fill="#ffffff" stroke="#1f2328" stroke-width="1.6"/>
+  <line x1="464" y1="186" x2="492" y2="186" stroke="#1f2328" stroke-width="1.5"/>
+  <line x1="478" y1="172" x2="478" y2="200" stroke="#1f2328" stroke-width="1.5"/>
+  <line x1="492" y1="186" x2="544" y2="186" stroke="#444c56" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Result panel: c1 XOR c2 = m1 XOR m2 -->
+  <text x="672" y="74" text-anchor="middle" class="sub">c₁ ⊕ c₂ = m₁ ⊕ m₂</text>
+  <g transform="translate(552, 86)">
+    <rect width="240" height="200" fill="#ffffff" stroke="#993535" stroke-width="2" rx="6"/>
+    <g transform="scale(2)">
+      <use href="#img-m1" fill="#1f2328" stroke="#1f2328" mask="url(#mask-not-m2)"/>
+      <use href="#img-m2" fill="#1f2328" mask="url(#mask-not-m1)"/>
+    </g>
+  </g>
+  <text x="672" y="306" text-anchor="middle" class="note">Keystream s cancels out:</text>
+  <text x="672" y="322" text-anchor="middle" class="note">both images show through overlaid</text>
+</svg>

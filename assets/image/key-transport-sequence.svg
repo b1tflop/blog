@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" width="820" height="420" role="img" aria-label="Key transport sequence diagram showing Alice, Eve on the wire, and Bob">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#24292f"/>
+    </marker>
+    <marker id="arrow-both" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f6f2f"/>
+    </marker>
+  </defs>
+  <rect width="820" height="420" fill="#ffffff"/>
+  <style>
+    .actor { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; }
+    .step  { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #1f2328; }
+    .note  { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 11px; fill: #57606a; }
+    .eve   { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; fill: #7a1c1c; }
+  </style>
+
+  <!-- Eve wire column background -->
+  <rect x="305" y="18" width="210" height="384" rx="8" fill="#fdf2f2" stroke="#f0c2c2" stroke-width="1.2" stroke-dasharray="5 3"/>
+
+  <!-- Actor headers -->
+  <rect x="65"  y="26" width="130" height="36" rx="6" fill="#e0e4ff" stroke="#354399" stroke-width="1.5"/>
+  <text x="130" y="49" text-anchor="middle" class="actor" fill="#1e2761">Alice</text>
+
+  <rect x="330" y="26" width="160" height="36" rx="6" fill="#fde0e0" stroke="#993535" stroke-width="1.5"/>
+  <text x="410" y="49" text-anchor="middle" class="actor" fill="#7a1c1c">Eve (on the wire)</text>
+
+  <rect x="625" y="26" width="130" height="36" rx="6" fill="#e0e4ff" stroke="#354399" stroke-width="1.5"/>
+  <text x="690" y="49" text-anchor="middle" class="actor" fill="#1e2761">Bob</text>
+
+  <!-- Lifelines -->
+  <line x1="130" y1="62" x2="130" y2="394" stroke="#8b949e" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <line x1="690" y1="62" x2="690" y2="394" stroke="#8b949e" stroke-width="1.4" stroke-dasharray="4 4"/>
+
+  <!-- Step 1: Bob generates key pair -->
+  <rect x="590" y="78" width="200" height="36" rx="5" fill="#ffffff" stroke="#354399" stroke-width="1.2"/>
+  <text x="690" y="94"  text-anchor="middle" class="step">Generates key pair</text>
+  <text x="690" y="108" text-anchor="middle" class="note">private sk_B, public pk_B</text>
+
+  <!-- Step 2: Bob sends pk_B to Alice -->
+  <line x1="690" y1="142" x2="138" y2="142" stroke="#24292f" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="580" y="135" text-anchor="middle" class="step">Sends public key pk_B</text>
+  <rect x="328" y="128" width="164" height="28" rx="14" fill="#ffffff" stroke="#993535" stroke-width="1.2"/>
+  <text x="410" y="146" text-anchor="middle" class="eve">Sees pk_B (public)</text>
+
+  <!-- Step 3: Alice generates k and encrypts it -->
+  <rect x="28" y="170" width="204" height="44" rx="5" fill="#ffffff" stroke="#354399" stroke-width="1.2"/>
+  <text x="130" y="188" text-anchor="middle" class="step">Generates symmetric key k</text>
+  <text x="130" y="204" text-anchor="middle" class="note">Computes c_k = Enc(pk_B, k)</text>
+
+  <!-- Step 4: Alice sends c_k to Bob -->
+  <line x1="130" y1="244" x2="682" y2="244" stroke="#24292f" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="234" y="237" text-anchor="middle" class="step">Sends c_k</text>
+  <rect x="316" y="226" width="188" height="36" rx="14" fill="#ffffff" stroke="#993535" stroke-width="1.2"/>
+  <text x="410" y="241" text-anchor="middle" class="eve">Sees c_k only</text>
+  <text x="410" y="256" text-anchor="middle" class="note">(cannot decrypt without sk_B)</text>
+
+  <!-- Step 5: Bob decrypts c_k -->
+  <rect x="586" y="276" width="208" height="44" rx="5" fill="#ffffff" stroke="#354399" stroke-width="1.2"/>
+  <text x="690" y="294" text-anchor="middle" class="step">Decrypts k = Dec(sk_B, c_k)</text>
+  <text x="690" y="310" text-anchor="middle" class="note">Both parties now share k</text>
+
+  <!-- Step 6: Symmetric communication -->
+  <line x1="138" y1="358" x2="682" y2="358" stroke="#2f6f2f" stroke-width="2" marker-start="url(#arrow-both)" marker-end="url(#arrow-both)"/>
+  <text x="224" y="348" text-anchor="middle" class="step" fill="#1b4332">Symmetric data</text>
+  <text x="596" y="348" text-anchor="middle" class="step" fill="#1b4332">using shared key k</text>
+  <rect x="326" y="344" width="168" height="28" rx="14" fill="#ffffff" stroke="#993535" stroke-width="1.2"/>
+  <text x="410" y="362" text-anchor="middle" class="eve">Sees ciphertext only</text>
+</svg>

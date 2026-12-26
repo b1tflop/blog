@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340" role="img" aria-label="ChaCha20 4x4 state grid and keystream generation flow">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#444c56"/>
+    </marker>
+  </defs>
+  <rect width="820" height="340" fill="#ffffff"/>
+  <style>
+    .title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1f2328; }
+    .sub   { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: #24292f; }
+    .note  { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 11px; fill: #57606a; }
+    .cell  { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; font-weight: 600; }
+  </style>
+
+  <!-- Left panel: 4x4 state grid -->
+  <text x="26" y="28" class="title">ChaCha20 initial state (4 × 4 grid of 32-bit words)</text>
+
+  <!-- Row 0: Constants -->
+  <g stroke="#57606a" stroke-width="1.3" fill="#eef1f5">
+    <rect x="26"  y="46" width="80" height="44" rx="3"/>
+    <rect x="112" y="46" width="80" height="44" rx="3"/>
+    <rect x="198" y="46" width="80" height="44" rx="3"/>
+    <rect x="284" y="46" width="80" height="44" rx="3"/>
+  </g>
+  <g text-anchor="middle" class="cell" fill="#24292f">
+    <text x="66"  y="72">"expa"</text>
+    <text x="152" y="72">"nd 3"</text>
+    <text x="238" y="72">"2-by"</text>
+    <text x="324" y="72">"te k"</text>
+  </g>
+
+  <!-- Row 1 & 2: 256-bit Key -->
+  <g stroke="#354399" stroke-width="1.3" fill="#e0e4ff">
+    <rect x="26"  y="96"  width="80" height="44" rx="3"/>
+    <rect x="112" y="96"  width="80" height="44" rx="3"/>
+    <rect x="198" y="96"  width="80" height="44" rx="3"/>
+    <rect x="284" y="96"  width="80" height="44" rx="3"/>
+    <rect x="26"  y="146" width="80" height="44" rx="3"/>
+    <rect x="112" y="146" width="80" height="44" rx="3"/>
+    <rect x="198" y="146" width="80" height="44" rx="3"/>
+    <rect x="284" y="146" width="80" height="44" rx="3"/>
+  </g>
+  <g text-anchor="middle" class="cell" fill="#1e2761">
+    <text x="66"  y="122">key[0]</text>
+    <text x="152" y="122">key[1]</text>
+    <text x="238" y="122">key[2]</text>
+    <text x="324" y="122">key[3]</text>
+    <text x="66"  y="172">key[4]</text>
+    <text x="152" y="172">key[5]</text>
+    <text x="238" y="172">key[6]</text>
+    <text x="324" y="172">key[7]</text>
+  </g>
+
+  <!-- Row 3: Counter + Nonce -->
+  <rect x="26" y="196" width="80" height="44" rx="3" fill="#ffe8cc" stroke="#a65b14" stroke-width="1.3"/>
+  <text x="66" y="222" text-anchor="middle" class="cell" fill="#7a3e00">counter</text>
+
+  <g stroke="#993535" stroke-width="1.3" fill="#fde0e0">
+    <rect x="112" y="196" width="80" height="44" rx="3"/>
+    <rect x="198" y="196" width="80" height="44" rx="3"/>
+    <rect x="284" y="196" width="80" height="44" rx="3"/>
+  </g>
+  <g text-anchor="middle" class="cell" fill="#7a1c1c">
+    <text x="152" y="222">nonce[0]</text>
+    <text x="238" y="222">nonce[1]</text>
+    <text x="324" y="222">nonce[2]</text>
+  </g>
+
+  <!-- Legend below matrix -->
+  <rect x="26"  y="262" width="14" height="14" rx="2" fill="#eef1f5" stroke="#57606a" stroke-width="1"/>
+  <text x="46"  y="273" class="note">Constants (128 bits)</text>
+  <rect x="184" y="262" width="14" height="14" rx="2" fill="#e0e4ff" stroke="#354399" stroke-width="1"/>
+  <text x="204" y="273" class="note">Secret key (256 bits)</text>
+
+  <rect x="26"  y="286" width="14" height="14" rx="2" fill="#ffe8cc" stroke="#a65b14" stroke-width="1"/>
+  <text x="46"  y="297" class="note">Block counter (32 bits)</text>
+  <rect x="184" y="286" width="14" height="14" rx="2" fill="#fde0e0" stroke="#993535" stroke-width="1"/>
+  <text x="204" y="297" class="note">Nonce (96 bits)</text>
+
+  <!-- Right panel: Block function flow -->
+  <text x="430" y="28" class="title">Generating each 64-byte keystream block</text>
+
+  <!-- Arrow from grid to 20 ARX rounds -->
+  <line x1="364" y1="142" x2="426" y2="142" stroke="#444c56" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Feed-forward bypass line (original state added back) -->
+  <path d="M 392 142 L 392 66 L 634 66 L 634 123" fill="none" stroke="#444c56" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+  <text x="513" y="58" text-anchor="middle" class="note">Add original grid back (prevents inverting rounds)</text>
+
+  <!-- 20 ARX rounds box -->
+  <rect x="430" y="114" width="154" height="56" rx="8" fill="#e0e4ff" stroke="#354399" stroke-width="1.5"/>
+  <text x="507" y="138" text-anchor="middle" class="sub" fill="#1e2761">20 ARX rounds</text>
+  <text x="507" y="156" text-anchor="middle" class="note">(add, rotate, XOR)</text>
+
+  <!-- Arrow to + node -->
+  <line x1="584" y1="142" x2="616" y2="142" stroke="#444c56" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <circle cx="634" cy="142" r="15" fill="#ffffff" stroke="#1f2328" stroke-width="1.6"/>
+  <line x1="626" y1="142" x2="642" y2="142" stroke="#1f2328" stroke-width="1.6"/>
+  <line x1="634" y1="134" x2="634" y2="150" stroke="#1f2328" stroke-width="1.6"/>
+
+  <!-- Arrow to 64-byte keystream -->
+  <line x1="649" y1="142" x2="676" y2="142" stroke="#444c56" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="680" y="114" width="116" height="56" rx="8" fill="#ffe8cc" stroke="#a65b14" stroke-width="1.5"/>
+  <text x="738" y="138" text-anchor="middle" class="sub" fill="#7a3e00">64-byte</text>
+  <text x="738" y="156" text-anchor="middle" class="sub" fill="#7a3e00">keystream</text>
+
+  <!-- Keystream XOR Plaintext -> Ciphertext -->
+  <line x1="738" y1="170" x2="738" y2="210" stroke="#444c56" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <circle cx="738" cy="228" r="14" fill="#ffffff" stroke="#1f2328" stroke-width="1.6"/>
+  <line x1="724" y1="228" x2="752" y2="228" stroke="#1f2328" stroke-width="1.5"/>
+  <line x1="738" y1="214" x2="738" y2="242" stroke="#1f2328" stroke-width="1.5"/>
+
+  <rect x="524" y="206" width="152" height="44" rx="6" fill="#dff4df" stroke="#2f6f2f" stroke-width="1.5"/>
+  <text x="600" y="232" text-anchor="middle" class="sub" fill="#1b4332">Plaintext block</text>
+  <line x1="676" y1="228" x2="720" y2="228" stroke="#444c56" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <line x1="738" y1="242" x2="738" y2="274" stroke="#444c56" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="668" y="278" width="140" height="42" rx="6" fill="#ffe8cc" stroke="#a65b14" stroke-width="1.5"/>
+  <text x="738" y="303" text-anchor="middle" class="sub" fill="#7a3e00">Ciphertext block</text>
+
+  <!-- Counter increment note -->
+  <text x="530" y="295" text-anchor="middle" class="note">Increment counter and repeat</text>
+  <text x="530" y="311" text-anchor="middle" class="note">(no padding needed; random access)</text>
+</svg>
