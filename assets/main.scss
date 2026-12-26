@@ -31,6 +31,28 @@ $base-font-family: Charter, "Bitstream Charter", "Sitka Text", Cambria, serif;
     padding: 1em 1.25em;
     overflow-x: auto;
   }
+
+  img {
+    display: block;
+    margin: 1.5em auto;
+    height: auto;
+  }
+
+  figure {
+    margin: 1.75em auto;
+    text-align: center;
+
+    img {
+      margin: 0 auto;
+    }
+
+    figcaption {
+      margin-top: 0.6em;
+      font-size: 0.85em;
+      color: $grey-color;
+      font-style: italic;
+    }
+  }
 }
 
 .draft-badge {

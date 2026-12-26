@@ -123,12 +123,17 @@ therefore leaks, which is not desirable.
 
 We therefore consider how we can do better: this is where block cipher **modes**
 come in. Using a block cipher to encrypt each block independently, as we've done
-thus far, is referred to as using the *Electronic Codebook (ECB)* mode.
+thus far, is referred to as *Electronic Codebook (ECB)* mode.
 
-![Tux penguin encrypted using AES in ECB mode]({{ "assets/image/tux-ecb.png" | relative_url }})
+The classic illustration of ECB's weakness is encrypting an uncompressed bitmap
+of Tux, the Linux mascot, with AES in ECB mode. Large regions of uniform colour
+contain repeated plaintext blocks, which ECB encrypts into identical ciphertext
+blocks - leaving the penguin's outline clearly visible:
 
-We see in the above illustration how this can present an issue - the "tux penguin"
-was encrypted in this example using AES in ECB mode.
+<figure>
+  <img src="{{ '/assets/image/tux-ecb.png' | relative_url }}" alt="Tux penguin encrypted using AES in ECB mode">
+  <figcaption>Tux encrypted with AES in ECB mode: identical plaintext blocks produce identical ciphertext blocks, preserving the outline.</figcaption>
+</figure>
 
 Instead, we can use the *Cipher Block Chaining (CBC)* mode with our block
 cipher. CBC links each plaintext block to the previous ciphertext block,
@@ -182,7 +187,16 @@ P_i = D_K(C_i) \oplus C_{i-1}, \quad C_0 = \text{IV}
 $$
 
 ![Using AES in CBC mode]({{ "/assets/image/cbc-enc-dec-tikz.png" | relative_url }})
-![Tux penguin encrypted using AES in CBC mode]({{ "assets/image/tux-cbc.png" | relative_url }})
+
+Encrypting the same Tux bitmap with AES in CBC mode shows the difference
+immediately. Because each block is chained to the previous ciphertext block,
+uniform regions no longer repeat and the output looks indistinguishable from
+random noise:
+
+<figure>
+  <img src="{{ '/assets/image/tux-cbc.png' | relative_url }}" alt="Tux penguin encrypted using AES in CBC mode">
+  <figcaption>The same image encrypted with AES in CBC mode: chaining breaks up repeated blocks, hiding every visual pattern.</figcaption>
+</figure>
 
 Because the recipient needs the IV to recover the first plaintext block, whoever
 encrypts a message picks a fresh IV and sends it in cleartext alongside the
