@@ -43,7 +43,7 @@ but it's worth noting as a foreword: the computer network does not provide any o
 without using something like TLS to fill these gaps):
 1. **Confidentiality**. An outside observer (or "man in the middle" (MITM)) - a node on the path between Alice and Bob
     generally - should not be able to understand protected contents of message exchanged between Alice and Bob;
-    peering at this data should only reveal and obfuscated variant thereof. For this, *encryption* is used.
+    peering at this data should only reveal an obfuscated variant thereof. For this, *encryption* is used.
 2. **Integrity**. If Alice and Bob are communicating with each other, they should be able to verify that sensitive
     or relevant content has not been tampered with along its path through the network.
 
