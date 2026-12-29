@@ -1,8 +1,11 @@
 # Words this blog uses that aren't in cspell's dictionaries, one per line.
 # Case doesn't matter. VS Code's "Add to workspace dictionary" appends here.
+ASIC
+ASICs
 baseurl
 ECDH
 frontmatter
+HMAC
 Jekyll
 KaTeX
 Keccak

@@ -37,9 +37,24 @@ to find any two values where $$h(x) = h(y)$$.
   <figcaption>The difference between second pre-image resistance and collision resistance</figcaption>
 </figure>
 
-<!---
-... Something here about the birthday bound, and it's relevance to collision resistance
--->
+Why is finding a collision so much easier than finding a second pre-image? The
+reason is the **birthday paradox**. In a room of only 23 people, the chance
+that two share a birthday already exceeds 50%, even though a year has 365 days.
+The catch is that you are not matching a single fixed date. Instead, you are
+checking every pair of people in the room. With $$k$$ people there are
+$$\frac{k(k-1)}{2}$$ pairs (253 pairs for 23 people), so the number of pairs
+grows quadratically. A match therefore becomes likely once the group reaches
+roughly the square root of the available outcomes ($$\sqrt{365} \approx 19$$).
+
+The same square-root effect applies to hash functions, where it is known as the
+**birthday bound**. For an $$n$$-bit digest ($$2^n$$ possible outputs), finding
+a pre-image or second pre-image by brute force takes roughly $$2^n$$
+evaluations, because the target digest is fixed. Finding *any* colliding pair,
+however, takes only about $$\sqrt{2^n} = 2^{n/2}$$ evaluations before a
+collision becomes likely, since each new digest can match any earlier one.
+Collision resistance therefore offers at most $$n/2$$ bits of security:
+achieving 128-bit collision resistance (around $$2^{128}$$ work) requires at
+least a 256-bit digest, as in SHA-256.
 
 ## Secure Hash Algorithm 2 (SHA-2)
 SHA-2 is one of the most commonly used hashing algorithms today. However, it is
@@ -200,3 +215,220 @@ new message blocks.
   <img src="{{ '/assets/image/length-extension-sha2-vs-sha3.jpg' | relative_url }}" alt="Comparison of length-extension attacks on SHA-256 versus SHA3-256">
   <figcaption>SHA-256 outputs its full internal state, letting an attacker continue the hash chain; SHA3-256 keeps its capacity hidden, blocking length-extension attacks.</figcaption>
 </figure>
+
+## SHAKE and cSHAKE: extendable-output functions (XOFs)
+
+Fixed-length hashes such as SHA3-256 always stop after a single squeeze because
+their digest fits inside one rate block. However, as we saw with the sponge
+construction, we can keep squeezing. By applying `Keccak-f[1600]` repeatedly
+and reading another $$r$$ rate bits each time, we can generate output of
+arbitrary length.
+
+That idea gives us *Secure Hash Algorithm Keccak* (SHAKE), the SHA-3 family's
+extendable-output function (XOF). Rather than producing a fixed digest size,
+SHAKE accepts both an input message and a desired output length, returning a
+digest of arbitrary size. XOFs are useful whenever a protocol needs
+variable-length pseudorandom output. Examples include deriving multiple keys,
+generating masks, or producing non-standard digest lengths without stitching
+separate hash calls together.
+
+Two variants are standardised: **SHAKE128** (capacity 256 bits, rate 1344 bits)
+and **SHAKE256** (capacity 512 bits, rate 1088 bits). Note that the number in
+the name is the maximum *security strength* in bits, not the output length. A
+shorter output limits collision resistance through the birthday bound (a
+128-bit output still gives at most 64 bits of collision resistance).
+Conversely, requesting more bits cannot push security past the capacity limit
+($$c/2$$, giving 128 or 256 bits). SHAKE also uses distinct padding bits from
+SHA-3, so a 256-bit digest from SHAKE256 differs completely from SHA3-256 on
+the same input.
+
+### cSHAKE and domain separation
+
+Larger systems often reuse the same hash function for different purposes, such
+as hashing a message for a signature and deriving a session key. If both
+contexts share the exact same hash function, an output from one place could be
+replayed or confused with an output from another. Cryptographers prevent this
+with **domain separation**: tweaking the hash function so each context behaves
+like its own independent hash function.
+
+**cSHAKE** (*customisable SHAKE*), defined by the National Institute of
+Standards and Technology (NIST) in Special Publication 800-185, builds domain
+separation directly into SHAKE. Alongside the input and desired output length,
+cSHAKE accepts two optional strings:
+
+- a **customisation string** chosen by the application (such as `"order-hash"`
+  or `"key-derivation"`) to isolate its use from other contexts;
+- a **function-name string** reserved for NIST-standardised constructions built
+  on top of cSHAKE.
+
+Before absorbing the message, cSHAKE absorbs an encoded block containing these
+two strings, steering the sponge into a distinct starting state. Changing the
+customisation string yields an independent hash function, even on identical
+inputs. When both strings are empty, cSHAKE falls back to standard SHAKE.
+
+### TupleHash: hashing structured inputs
+
+Domain separation prevents collisions *between* hash functions, but another
+subtle problem appears when hashing *multiple fields* together. Suppose an
+application hashes the fields of a purchase order by concatenating them into a
+single input string and passing it to cSHAKE:
+
+```
+username := "Bob"
+item := "speakers"
+quantity := "1"
+price := "1100"
+
+digest := cshake(
+    input = username || item || quantity || price,
+    output_length = 256,
+    custom_string = "order-hash",
+)
+```
+
+Here `||` denotes concatenation, so the input string becomes
+`"Bobspeakers11100"`. Because the boundaries between fields are lost, ordering
+quantity `1` at price `1100` produces the exact same digest as quantity `11` at
+price `100`. Both concatenate to `"Bobspeakers11100"`.
+
+**TupleHash**, introduced alongside cSHAKE in the same NIST specification,
+removes this ambiguity. It takes a tuple (an ordered list) of separate inputs
+and *serialises* them unambiguously by prefixing each field with its length
+before hashing. Conceptually (omitting bit-level encoding details), the order
+above becomes:
+
+```
+digest := cshake(
+    input = "3" || "Bob" || "8" || "speakers" || "1" || "1" || "4" || "1100",
+    output_length = 256,
+    function_name = "TupleHash",
+    custom_string = "order-hash",
+)
+```
+
+Now the two orders encode differently: `"1" || "1" || "4" || "1100"` cannot be
+confused with `"2" || "11" || "3" || "100"`. TupleHash also passes
+`"TupleHash"` via cSHAKE's `function_name` parameter, separately from the
+caller's `custom_string`. That keeps TupleHash digests domain-separated from
+plain cSHAKE calls and from other applications.
+
+## Password hashing
+
+As noted earlier, general-purpose hash functions such as SHA-2 are not suitable
+for every use case. Password storage is the classic example.
+
+When a service authenticates users with passwords, it should never store those
+passwords in plaintext. If the database leaks, every user's credentials are
+exposed - and because people reuse passwords across sites, the damage extends
+beyond that one service. Encrypting stored passwords is not the right answer
+either. The server never needs to recover a password, only verify it. Keeping a
+decryption key on the server only shifts the secret rather than removing it.
+
+Hashing looks like the natural fit. When a user registers, the server hashes
+their password and stores the digest. When they log in, the server hashes the
+submitted password and checks whether the digests match. Thanks to pre-image
+resistance, an attacker who steals the database cannot invert a digest back
+into the password.
+
+Yet hashing passwords with a plain general-purpose hash such as SHA-256 fails
+badly in practice, for two separate reasons.
+
+### Why plain hashes fail: salting
+
+Unlike random cryptographic keys, human-chosen passwords have low entropy and
+follow predictable patterns. Storing $$H(\text{password})$$ directly creates
+two immediate weaknesses:
+
+1. **Identical passwords produce identical digests.** Anyone viewing the
+   database can immediately see which users share a password.
+2. **Precomputed lookup tables.** An attacker can hash billions of common
+   passwords once, or build compressed lookup structures called *rainbow
+   tables*, and match stolen digests almost instantly. That single upfront
+   effort compromises every account across every unsalted breach.
+
+The fix is a **salt**: a unique, random value (at least 128 bits) generated
+freshly for each password. Instead of hashing the password alone, the server
+hashes the salt and password together - conceptually
+$$H(\text{salt} \mathbin{\|} \text{password})$$ - and stores the salt in
+plaintext alongside the digest.
+
+A salt does not need to be secret. Its purpose is uniqueness: two users with
+the same password receive different salts and therefore unrelated digests.
+Precomputed tables become useless, forcing an attacker to mount a separate
+guessing attack against each user's hash.
+
+### Why fast hashes fail: dedicated password hashers
+
+Salting defeats precomputed attacks, but it does not solve the second problem:
+general-purpose hash functions such as SHA-256 and SHA3-256 are built to be
+*fast*. Speed is a virtue when verifying a multi-gigabyte file download, yet
+for password storage it helps the attacker.
+
+Once a password database leaks, an attacker runs an *offline* cracking attack
+on their own hardware, with no rate limits or login lockouts. Modern GPUs and
+specialised hardware such as Application-Specific Integrated Circuits (ASICs)
+can evaluate billions of SHA-256 hashes per second. Even with unique salts, an
+attacker can burn through huge password dictionaries and common variations at
+that speed.
+
+A legitimate user, by contrast, only logs in occasionally. Spending a few
+hundred milliseconds to verify a password is barely noticeable to a human, yet
+it raises an attacker's cost per guess by orders of magnitude.
+
+Password storage therefore relies on dedicated **password hashing functions** -
+a specialised class of *key derivation functions* (KDFs) - that are
+intentionally slow. They expose a tunable *work factor* so defenders can raise
+the cost as hardware improves. Two design strategies matter in practice:
+
+- **Key stretching (CPU cost).** Earlier designs slow attackers down by
+  iterating a fast primitive many thousands of times. **PBKDF2**
+  (*Password-Based Key Derivation Function 2*) repeatedly applies a
+  pseudorandom function such as a Hash-based Message Authentication Code (HMAC)
+  built on SHA-256. **bcrypt**, based on the Blowfish cipher's expensive key
+  setup, adds a small 4 KB state that makes naive GPU implementations harder.
+  Both are huge improvements over bare SHA-256, yet neither needs much RAM, so
+  parallel GPUs and ASICs still enjoy a large advantage over a server CPU.
+- **Memory-hard functions.** Modern password hashers raise the cost of massive
+  parallelism by requiring each hash call to allocate and access a large block
+  of RAM (tens of megabytes or more). Fast memory is expensive to duplicate
+  across thousands of GPU cores or custom ASICs, narrowing the gap between
+  attacker hardware and a defender's server. **scrypt** pioneered this
+  approach, and **Argon2** - winner of the 2015 Password Hashing Competition -
+  refined it into the current standard.
+
+### What to use in practice
+
+Argon2 comes in three variants:
+
+- **Argon2d** accesses memory in patterns that depend on the password, giving
+  maximum resistance to GPU and ASIC cracking at the risk of side-channel
+  leaks.
+- **Argon2i** uses data-independent memory access to resist side-channel
+  attacks, trading away some resistance to hardware trade-off attacks.
+- **Argon2id** combines both approaches - starting with data-independent passes
+  before switching to data-dependent ones - and is the recommended default for
+  password storage.
+
+Argon2id lets you independently tune three parameters: *memory cost* (RAM per
+hash), *time cost* (iterations), and *parallelism* (threads). You pick the
+highest memory and time settings your authentication servers can sustain while
+keeping login latency acceptable.
+
+| Function | Approach | Memory-hard? | Practical guidance |
+|---|---|---|---|
+| **Argon2id** | Tunable memory, time, and parallelism | Yes | Recommended default for new systems |
+| **scrypt** | Tunable memory and CPU cost | Yes | Solid fallback when Argon2id is unavailable |
+| **bcrypt** | Expensive Blowfish key setup | Limited (4 KB) | Widely deployed, though weaker against custom hardware and truncates inputs at 72 bytes |
+| **PBKDF2** | Repeated HMAC (for example, HMAC-SHA-256) | No | Use with high iteration counts only when required for compliance |
+
+For new systems, **Argon2id** with a unique random salt per password is the
+clear default. Where Argon2id is unavailable, **scrypt** or **bcrypt** are
+solid fallbacks, and **PBKDF2** with a high iteration count remains an option
+where compliance rules require it. Never hash passwords with bare SHA-2 or
+SHA-3.
+
+Finally, rely on a well-maintained library rather than assembling these pieces
+by hand. Standard libraries generate the salt automatically and bundle the
+algorithm, parameters, salt, and digest into one stored string, making future
+work-factor upgrades painless. They also compare digests in *constant time* to
+prevent timing side-channel leaks.
