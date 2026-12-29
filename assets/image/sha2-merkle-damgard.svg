@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" role="img" aria-labelledby="title desc">
+  <title id="title">SHA-2 (SHA-256): Merkle–Damgård Construction and Davies–Meyer Compression</title>
+  <desc id="desc">Architecture diagram of SHA-256 showing the Merkle–Damgård iterative chain over 512-bit message blocks and a zoomed-in view of the Davies–Meyer compression function.</desc>
+
+  <defs>
+    <style>
+      .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+    </style>
+    <filter id="cardShadow" x="-2%" y="-2%" width="104%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrowSlate" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L8,4 L0,7 Z" fill="#334155"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L8,4 L0,7 Z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowIndigo" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L8,4 L0,7 Z" fill="#4338CA"/>
+    </marker>
+    <marker id="arrowAmber" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L8,4 L0,7 Z" fill="#D97706"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="0" y="0" width="1200" height="780" fill="#F8FAFC"/>
+
+  <!-- Header -->
+  <text x="44" y="44" class="sans" font-size="24" font-weight="700" fill="#0F172A">SHA-2 (SHA-256): Merkle–Damgård &amp; Davies–Meyer</text>
+  <text x="44" y="68" class="sans" font-size="13.5" fill="#64748B">Iterative compression over 512-bit message blocks producing a 256-bit chaining state and digest</text>
+  <rect x="1020" y="24" width="136" height="30" rx="15" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/>
+  <text x="1088" y="43" class="mono" font-size="11.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">SHA-256 SPEC</text>
+
+  <!-- ==================== PANEL 1: MERKLE-DAMGARD ==================== -->
+  <rect x="40" y="92" width="1120" height="330" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#cardShadow)"/>
+
+  <!-- Panel 1 Pill -->
+  <rect x="64" y="110" width="276" height="26" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="202" y="127" class="sans" font-size="11.5" font-weight="700" fill="#1D4ED8" text-anchor="middle" letter-spacing="0.4">1. MERKLE–DAMGÅRD CONSTRUCTION</text>
+
+  <!-- Padded Input Strip -->
+  <text x="218" y="165" class="sans" font-size="12.5" font-weight="600" fill="#334155" text-anchor="end">Padded Input</text>
+  <text x="218" y="181" class="mono" font-size="10.5" fill="#64748B" text-anchor="end">multiple of 512 bits</text>
+
+  <rect x="234" y="146" width="466" height="38" rx="7" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="467" y="170" class="sans" font-size="13" font-weight="600" fill="#92400E" text-anchor="middle">Arbitrary-length Message M</text>
+
+  <rect x="700" y="146" width="220" height="38" rx="7" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="810" y="170" class="mono" font-size="11.5" font-weight="700" fill="#B45309" text-anchor="middle">Pad: 1 0…0 || 64-bit len</text>
+
+  <!-- Subtle Split Lines from Padded Input to 512-bit Blocks -->
+  <line x1="330" y1="184" x2="330" y2="210" stroke="#F59E0B" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="560" y1="184" x2="560" y2="210" stroke="#F59E0B" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="850" y1="184" x2="850" y2="210" stroke="#D97706" stroke-width="1.2" stroke-dasharray="3,3"/>
+
+  <!-- 512-bit Message Block Boxes -->
+  <!-- m1 -->
+  <rect x="265" y="212" width="130" height="44" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="330" y="231" class="sans" font-size="14" font-weight="700" fill="#92400E" text-anchor="middle">m<tspan dy="3" font-size="10.5">1</tspan></text>
+  <text x="330" y="248" class="mono" font-size="10.5" fill="#B45309" text-anchor="middle">512 bits</text>
+
+  <!-- m2 -->
+  <rect x="495" y="212" width="130" height="44" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="560" y="231" class="sans" font-size="14" font-weight="700" fill="#92400E" text-anchor="middle">m<tspan dy="3" font-size="10.5">2</tspan></text>
+  <text x="560" y="248" class="mono" font-size="10.5" fill="#B45309" text-anchor="middle">512 bits</text>
+
+  <!-- Ellipsis between m2 and mn -->
+  <text x="705" y="239" class="sans" font-size="18" font-weight="700" fill="#94A3B8" text-anchor="middle">• • •</text>
+
+  <!-- mn -->
+  <rect x="785" y="212" width="130" height="44" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="850" y="231" class="sans" font-size="14" font-weight="700" fill="#92400E" text-anchor="middle">m<tspan dy="3" font-size="10.5">n</tspan><tspan dy="-3" font-size="11" font-weight="500"> (padded)</tspan></text>
+  <text x="850" y="248" class="mono" font-size="10.5" fill="#B45309" text-anchor="middle">512 bits</text>
+
+  <!-- Downward Arrows from Blocks into Compression Functions -->
+  <line x1="330" y1="256" x2="330" y2="298" stroke="#D97706" stroke-width="2" marker-end="url(#arrowAmber)"/>
+  <line x1="560" y1="256" x2="560" y2="298" stroke="#D97706" stroke-width="2" marker-end="url(#arrowAmber)"/>
+  <line x1="850" y1="256" x2="850" y2="298" stroke="#D97706" stroke-width="2" marker-end="url(#arrowAmber)"/>
+
+  <!-- IV Box -->
+  <rect x="70" y="306" width="122" height="56" rx="10" fill="#E0E7FF" stroke="#4338CA" stroke-width="1.8"/>
+  <text x="131" y="330" class="sans" font-size="14.5" font-weight="700" fill="#1E1B4B" text-anchor="middle">IV (H<tspan dy="3" font-size="10.5">0</tspan><tspan dy="-3">)</tspan></text>
+  <text x="131" y="350" class="mono" font-size="11" fill="#4338CA" text-anchor="middle">256 bits</text>
+
+  <!-- Chaining Arrow IV -> f1 -->
+  <line x1="192" y1="334" x2="276" y2="334" stroke="#4338CA" stroke-width="2" marker-end="url(#arrowIndigo)"/>
+
+  <!-- f1 Box -->
+  <rect x="280" y="302" width="100" height="64" rx="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+  <text x="330" y="332" class="sans" font-size="22" font-weight="700" fill="#1E3A8A" text-anchor="middle">f</text>
+  <text x="330" y="352" class="sans" font-size="10.5" font-weight="600" fill="#2563EB" text-anchor="middle">compress</text>
+
+  <!-- Chaining Arrow f1 -> f2 -->
+  <line x1="380" y1="334" x2="506" y2="334" stroke="#4338CA" stroke-width="2" marker-end="url(#arrowIndigo)"/>
+  <text x="445" y="322" class="sans" font-size="13" font-weight="700" fill="#4338CA" text-anchor="middle">H<tspan dy="3" font-size="10">1</tspan></text>
+  <text x="445" y="352" class="mono" font-size="10.5" fill="#64748B" text-anchor="middle">256 bits</text>
+
+  <!-- Zoom Highlight Ring behind f2 -->
+  <rect x="504" y="296" width="112" height="76" rx="15" fill="none" stroke="#60A5FA" stroke-width="1.6" stroke-dasharray="5,3"/>
+
+  <!-- f2 Box -->
+  <rect x="510" y="302" width="100" height="64" rx="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.2"/>
+  <text x="560" y="332" class="sans" font-size="22" font-weight="700" fill="#1E3A8A" text-anchor="middle">f</text>
+  <text x="560" y="352" class="sans" font-size="10.5" font-weight="600" fill="#2563EB" text-anchor="middle">compress</text>
+
+  <!-- Chaining Arrow f2 -> ... -> fn -->
+  <line x1="610" y1="334" x2="672" y2="334" stroke="#4338CA" stroke-width="2"/>
+  <text x="642" y="322" class="sans" font-size="13" font-weight="700" fill="#4338CA" text-anchor="middle">H<tspan dy="3" font-size="10">2</tspan></text>
+  <text x="705" y="339" class="sans" font-size="18" font-weight="700" fill="#94A3B8" text-anchor="middle">• • •</text>
+  <line x1="735" y1="334" x2="796" y2="334" stroke="#4338CA" stroke-width="2" marker-end="url(#arrowIndigo)"/>
+  <text x="765" y="322" class="sans" font-size="13" font-weight="700" fill="#4338CA" text-anchor="middle">H<tspan dy="3" font-size="10">n−1</tspan></text>
+
+  <!-- fn Box -->
+  <rect x="800" y="302" width="100" height="64" rx="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+  <text x="850" y="332" class="sans" font-size="22" font-weight="700" fill="#1E3A8A" text-anchor="middle">f</text>
+  <text x="850" y="352" class="sans" font-size="10.5" font-weight="600" fill="#2563EB" text-anchor="middle">compress</text>
+
+  <!-- Chaining Arrow fn -> Digest -->
+  <line x1="900" y1="334" x2="968" y2="334" stroke="#4338CA" stroke-width="2.2" marker-end="url(#arrowIndigo)"/>
+
+  <!-- Final Digest Box -->
+  <rect x="972" y="297" width="166" height="74" rx="12" fill="#4338CA" stroke="#312E81" stroke-width="1.5"/>
+  <text x="1055" y="324" class="sans" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Digest H<tspan dy="3" font-size="11">n</tspan></text>
+  <text x="1055" y="344" class="mono" font-size="11" fill="#E0E7FF" text-anchor="middle">256-bit hash output</text>
+  <text x="1055" y="361" class="sans" font-size="10.5" fill="#C7D2FE" text-anchor="middle">(= full final internal state)</text>
+
+  <!-- Zoom-in Connector Cone from f2 to Panel 2 -->
+  <polygon points="504,372 616,372 920,446 280,446" fill="#DBEAFE" fill-opacity="0.32"/>
+  <line x1="504" y1="372" x2="280" y2="446" stroke="#93C5FD" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <line x1="616" y1="372" x2="920" y2="446" stroke="#93C5FD" stroke-width="1.4" stroke-dasharray="5,4"/>
+
+  <!-- ==================== PANEL 2: DAVIES-MEYER ==================== -->
+  <rect x="40" y="446" width="1120" height="306" rx="14" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.8" filter="url(#cardShadow)"/>
+
+  <!-- Panel 2 Pill -->
+  <rect x="64" y="464" width="352" height="26" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="240" y="481" class="sans" font-size="11.5" font-weight="700" fill="#1D4ED8" text-anchor="middle" letter-spacing="0.4">2. INSIDE COMPRESSION FUNCTION f (DAVIES–MEYER)</text>
+
+  <!-- Inner Dashed Boundary of f -->
+  <rect x="280" y="528" width="640" height="178" rx="14" fill="#F8FAFC" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="298" y="549" class="mono" font-size="12" font-weight="700" fill="#2563EB">f(H<tspan dy="3" font-size="9.5">i−1</tspan><tspan dy="-3">, m</tspan><tspan dy="3" font-size="9.5">i</tspan><tspan dy="-3">)</tspan></text>
+
+  <!-- Message Block mi (Key Input) -->
+  <rect x="455" y="466" width="190" height="48" rx="9" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+  <text x="550" y="487" class="sans" font-size="13.5" font-weight="700" fill="#92400E" text-anchor="middle">Message Block m<tspan dy="3" font-size="10">i</tspan></text>
+  <text x="550" y="505" class="mono" font-size="11" fill="#B45309" text-anchor="middle">512 bits (used as Key)</text>
+
+  <!-- Arrow from mi down into Block Cipher E -->
+  <line x1="550" y1="514" x2="550" y2="564" stroke="#D97706" stroke-width="2.2" marker-end="url(#arrowAmber)"/>
+  <!-- Small Key Icon & Label -->
+  <g transform="translate(562, 538)">
+    <circle cx="5" cy="5" r="4" fill="none" stroke="#B45309" stroke-width="1.6"/>
+    <line x1="9" y1="5" x2="17" y2="5" stroke="#B45309" stroke-width="1.6"/>
+    <line x1="14" y1="5" x2="14" y2="8.5" stroke="#B45309" stroke-width="1.6"/>
+    <line x1="17" y1="5" x2="17" y2="8" stroke="#B45309" stroke-width="1.6"/>
+    <text x="23" y="9" class="sans" font-size="11.5" font-weight="700" fill="#B45309">Key (512-bit)</text>
+  </g>
+
+  <!-- Left Input Box H_{i-1} -->
+  <rect x="70" y="576" width="160" height="64" rx="10" fill="#E0E7FF" stroke="#4338CA" stroke-width="1.8"/>
+  <text x="150" y="603" class="sans" font-size="13.5" font-weight="700" fill="#1E1B4B" text-anchor="middle">Previous State H<tspan dy="3" font-size="10">i−1</tspan></text>
+  <text x="150" y="623" class="mono" font-size="10.5" fill="#4338CA" text-anchor="middle">256 bits (IV if i = 1)</text>
+
+  <!-- Horizontal line from H_{i-1} to Branch Dot -->
+  <line x1="230" y1="608" x2="340" y2="608" stroke="#4338CA" stroke-width="2.2"/>
+  <circle cx="340" cy="608" r="4.8" fill="#4338CA"/>
+
+  <!-- Branch A: Straight into Block Cipher E -->
+  <line x1="340" y1="608" x2="444" y2="608" stroke="#4338CA" stroke-width="2.2" marker-end="url(#arrowIndigo)"/>
+  <text x="392" y="596" class="sans" font-size="11.5" font-weight="600" fill="#475569" text-anchor="middle">Plaintext</text>
+
+  <!-- Branch B: Feed-Forward underneath E into XOR -->
+  <path d="M 340 608 L 340 676 L 786 676 L 786 634" fill="none" stroke="#4338CA" stroke-width="2.2" marker-end="url(#arrowIndigo)"/>
+  <text x="563" y="694" class="sans" font-size="11.5" font-weight="600" fill="#4338CA" text-anchor="middle">Feed-forward of H<tspan dy="3" font-size="9">i−1</tspan><tspan dy="-3"> (256 bits) — prevents inverting the block cipher</tspan></text>
+
+  <!-- Block Cipher E Box -->
+  <rect x="448" y="568" width="204" height="80" rx="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.2"/>
+  <text x="550" y="599" class="sans" font-size="16" font-weight="700" fill="#1E3A8A" text-anchor="middle">Block Cipher E</text>
+  <text x="550" y="619" class="sans" font-size="11.5" font-weight="500" fill="#1D4ED8" text-anchor="middle">Dedicated ARX compression cipher</text>
+  <text x="550" y="636" class="mono" font-size="10.5" fill="#2563EB" text-anchor="middle">256-bit block • 512-bit key</text>
+
+  <!-- Ciphertext Arrow from E to XOR -->
+  <line x1="652" y1="608" x2="760" y2="608" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <text x="706" y="595" class="mono" font-size="11.5" font-weight="700" fill="#1E293B" text-anchor="middle">E(m<tspan dy="2.5" font-size="8.5">i</tspan><tspan dy="-2.5">, H</tspan><tspan dy="2.5" font-size="8.5">i−1</tspan><tspan dy="-2.5">)</tspan></text>
+
+  <!-- Vector XOR Symbol Circle -->
+  <circle cx="786" cy="608" r="22" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.4"/>
+  <line x1="766" y1="608" x2="806" y2="608" stroke="#2563EB" stroke-width="2.2"/>
+  <line x1="786" y1="588" x2="786" y2="628" stroke="#2563EB" stroke-width="2.2"/>
+
+  <!-- Output Arrow from XOR to H_i -->
+  <line x1="808" y1="608" x2="964" y2="608" stroke="#4338CA" stroke-width="2.2" marker-end="url(#arrowIndigo)"/>
+
+  <!-- Right Output Box H_i -->
+  <rect x="968" y="576" width="168" height="64" rx="10" fill="#E0E7FF" stroke="#4338CA" stroke-width="1.8"/>
+  <text x="1052" y="602" class="sans" font-size="14" font-weight="700" fill="#1E1B4B" text-anchor="middle">Next State H<tspan dy="3" font-size="10">i</tspan></text>
+  <text x="1052" y="623" class="mono" font-size="10.5" fill="#3730A3" text-anchor="middle">E(m<tspan dy="2" font-size="8.5">i</tspan><tspan dy="-2">, H</tspan><tspan dy="2" font-size="8.5">i−1</tspan><tspan dy="-2">) ⊕ H</tspan><tspan dy="2" font-size="8.5">i−1</tspan></text>
+
+  <!-- Bottom Footnote -->
+  <text x="64" y="734" class="sans" font-size="11.5" fill="#64748B">
+    <tspan font-weight="700" fill="#334155">Implementation detail:</tspan> General Davies–Meyer combines the feed-forward via XOR (⊕); SHA-256 specifically uses word-wise addition mod 2<tspan dy="-4" font-size="8.5">32</tspan><tspan dy="4">.</tspan>
+  </text>
+</svg>
