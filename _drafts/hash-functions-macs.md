@@ -1,11 +1,12 @@
 ---
 layout: post
-title: Hash functions
+title: Hash functions and message authentication codes (MACs)
 tags: [cryptography]
 math: true
 ---
 
-## Introduction
+## Hash functions
+
 Hash functions take arbitrary input data and produce a global, fixed-length
 identifier. The data could be anything - whether text data, a video or a PDF
 document, with arbitrary length. What's important is that the output length
@@ -14,6 +15,7 @@ is fixed. For example *Secure Hash Algorithm 2* (SHA-2) has a variant with
 produces a 256-bit output, called a *digest*.
 
 ### Properties of hash functions
+
 1. Pre-image resistance
 2. Second pre-image resistance
 3. Collision resistance
@@ -56,7 +58,8 @@ Collision resistance therefore offers at most $$n/2$$ bits of security:
 achieving 128-bit collision resistance (around $$2^{128}$$ work) requires at
 least a 256-bit digest, as in SHA-256.
 
-## Secure Hash Algorithm 2 (SHA-2)
+### Secure Hash Algorithm 2 (SHA-2)
+
 SHA-2 is one of the most commonly used hashing algorithms today. However, it is
 not appropriate for all use-cases, as I'll soon discuss. Nonetheless, it is
 worth understanding how it works, as it remains widely deployed.
@@ -117,7 +120,8 @@ entire final internal state $$H_{n}$$ directly as the 256-bit digest. (As we'll
 see next, exposing the entire internal state like this has important security
 implications.)
 
-## Secure Hash Algorithm 3 (SHA-3)
+### Secure Hash Algorithm 3 (SHA-3)
+
 The third generation of the Secure Hash Algorithm (SHA) family is SHA-3. Unlike
 SHA-2, SHA-3 does not rely on a block cipher or a Merkle-Damgård construction;
 instead, it is built on a *sponge construction*.
@@ -183,7 +187,7 @@ their digest length. However, repeated squeezing is what makes
 *extendable-output functions* (XOFs) in the SHA-3 family - such as SHAKE128 and
 SHAKE256 - possible.
 
-### Why capacity matters: preventing length-extension attacks
+#### Why capacity matters: preventing length-extension attacks
 
 At first glance, the capacity $$c$$ might look like wasted space: input is never
 XORd into it directly, and digest bits are never read from it. Yet this hidden
@@ -216,7 +220,7 @@ new message blocks.
   <figcaption>SHA-256 outputs its full internal state, letting an attacker continue the hash chain; SHA3-256 keeps its capacity hidden, blocking length-extension attacks.</figcaption>
 </figure>
 
-## SHAKE and cSHAKE: extendable-output functions (XOFs)
+### SHAKE and cSHAKE: extendable-output functions (XOFs)
 
 Fixed-length hashes such as SHA3-256 always stop after a single squeeze because
 their digest fits inside one rate block. However, as we saw with the sponge
@@ -242,7 +246,7 @@ Conversely, requesting more bits cannot push security past the capacity limit
 SHA-3, so a 256-bit digest from SHAKE256 differs completely from SHA3-256 on
 the same input.
 
-### cSHAKE and domain separation
+#### cSHAKE and domain separation
 
 Larger systems often reuse the same hash function for different purposes, such
 as hashing a message for a signature and deriving a session key. If both
@@ -266,7 +270,7 @@ two strings, steering the sponge into a distinct starting state. Changing the
 customisation string yields an independent hash function, even on identical
 inputs. When both strings are empty, cSHAKE falls back to standard SHAKE.
 
-### TupleHash: hashing structured inputs
+#### TupleHash: hashing structured inputs
 
 Domain separation prevents collisions *between* hash functions, but another
 subtle problem appears when hashing *multiple fields* together. Suppose an
@@ -312,7 +316,7 @@ confused with `"2" || "11" || "3" || "100"`. TupleHash also passes
 caller's `custom_string`. That keeps TupleHash digests domain-separated from
 plain cSHAKE calls and from other applications.
 
-## Password hashing
+### Password hashing
 
 As noted earlier, general-purpose hash functions such as SHA-2 are not suitable
 for every use case. Password storage is the classic example.
@@ -333,7 +337,7 @@ into the password.
 Yet hashing passwords with a plain general-purpose hash such as SHA-256 fails
 badly in practice, for two separate reasons.
 
-### Why plain hashes fail: salting
+#### Why plain hashes fail: salting
 
 Unlike random cryptographic keys, human-chosen passwords have low entropy and
 follow predictable patterns. Storing $$H(\text{password})$$ directly creates
@@ -357,7 +361,7 @@ the same password receive different salts and therefore unrelated digests.
 Precomputed tables become useless, forcing an attacker to mount a separate
 guessing attack against each user's hash.
 
-### Why fast hashes fail: dedicated password hashers
+#### Why fast hashes fail: dedicated password hashers
 
 Salting defeats precomputed attacks, but it does not solve the second problem:
 general-purpose hash functions such as SHA-256 and SHA3-256 are built to be
@@ -396,7 +400,7 @@ the cost as hardware improves. Two design strategies matter in practice:
   approach, and **Argon2** - winner of the 2015 Password Hashing Competition -
   refined it into the current standard.
 
-### What to use in practice
+#### What to use in practice
 
 Argon2 comes in three variants:
 
@@ -432,3 +436,8 @@ by hand. Standard libraries generate the salt automatically and bundle the
 algorithm, parameters, salt, and digest into one stored string, making future
 work-factor upgrades painless. They also compare digests in *constant time* to
 prevent timing side-channel leaks.
+
+## Message authentication codes (MACs)
+<!---
+Content to come here ...
+-->
